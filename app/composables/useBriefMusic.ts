@@ -87,7 +87,14 @@ function release(deck: Deck, seconds: number) {
     deck.el.pause()
     deck.el.removeAttribute('src')
     deck.el.load()
+    sleep()
   }, seconds * 1000)
+}
+
+// With nothing playing, the context is suspended: left running, it keeps the audio device and its thread awake.
+// The next press wakes it.
+function sleep() {
+  if (!current && context?.state === 'running') context.suspend().catch(() => {})
 }
 
 // A track ending on its own: the next plays on the same deck, which a press has already let play
@@ -95,6 +102,7 @@ function advance(deck: Deck) {
   index.value = index.value + 1 < TRACKS.length ? index.value + 1 : -1
   if (index.value < 0) {
     current = undefined
+    sleep()
     return
   }
   play(deck, index.value)
@@ -115,21 +123,25 @@ let spectrum: Uint8Array<ArrayBuffer> | undefined
 // empty. The analyser's values are already in decibels, so a band only ever moves within a narrow slice of them.
 const peaks = [0, 0, 0]
 const lows = [255, 255, 255]
+// Filled in place each frame, rather than a new array every time
+const bands = [0, 0, 0]
 
 // How loud each band is right now, 0 to 1 between its recent quietest and loudest. Read once a frame by the meter.
 function levels() {
-  if (!analyser) return [0, 0, 0]
+  if (!analyser) return bands.fill(0)
   spectrum ??= new Uint8Array(analyser.frequencyBinCount)
   analyser.getByteFrequencyData(spectrum)
 
-  return BANDS.map(([from, to], band) => {
+  for (let band = 0; band < BANDS.length; band++) {
+    const [from, to] = BANDS[band]!
     let sum = 0
-    for (let bin = from; bin < to; bin++) sum += spectrum![bin] ?? 0
+    for (let bin = from; bin < to; bin++) sum += spectrum[bin] ?? 0
     const value = sum / (to - from)
     const peak = (peaks[band] = Math.max(value, (peaks[band] ?? 0) - 0.15))
     const low = (lows[band] = Math.min(value, (lows[band] ?? 255) + 0.15))
-    return value < FLOOR ? 0 : (value - low) / Math.max(peak - low, 24)
-  })
+    bands[band] = value < FLOOR ? 0 : (value - low) / Math.max(peak - low, 24)
+  }
+  return bands
 }
 
 export function useBriefMusic() {
