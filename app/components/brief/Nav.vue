@@ -314,13 +314,13 @@ defineExpose({ primaryLabel, back })
             v-else-if="panel === 'settings'"
             data-brief-panel
           >
-            <p class="flex-1 pl-3 text-14 font-medium whitespace-nowrap md:text-16">Settings</p>
+            <p class="flex-1 pl-3 text-14 font-medium whitespace-nowrap max-2xs:hidden md:text-16">Settings</p>
 
             <div
               ref="settingsGroup"
               role="group"
               aria-label="Settings"
-              class="flex items-center gap-2"
+              class="ml-auto flex items-center gap-2"
             >
               <BriefSettingShortcuts
                 data-autofocus
