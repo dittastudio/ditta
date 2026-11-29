@@ -83,14 +83,28 @@ function back() {
 }
 
 // The settings button turns the nav into a row of settings, in the same cell, and Start again in there turns it into a
-// "Clear everything?" confirm. Focus goes to the panel's first visible data-autofocus as it opens (Cancel, so a
-// reflexive Enter is safe), and back to the settings button when either is closed with Cancel, ✕ or Esc. A click
-// outside closes either; answering closes the confirm, and a new step closes settings.
+// "Clear everything?" confirm, whose Cancel goes back to settings. Focus goes to the panel's first visible
+// data-autofocus as it opens (Cancel, so a reflexive Enter is safe), or to Start again when Cancel brings settings
+// back, and to the settings button when either is closed with ✕ or Esc. A click outside closes either; answering
+// closes the confirm, and a new step closes settings.
 const panel = ref<'clear' | 'settings' | null>(null)
+const startAgainButton = useTemplateRef<ComponentPublicInstance>('startAgainButton')
+let backFromClear = false
 
 function focusPanel(el: Element) {
+  if (backFromClear) {
+    backFromClear = false
+    startAgainButton.value?.$el.focus()
+    return
+  }
   const targets = [...el.querySelectorAll<HTMLElement>('[data-autofocus]')]
   targets.find((target) => target.checkVisibility())?.focus()
+}
+
+function cancelClear() {
+  play(soundDrawerClose)
+  backFromClear = true
+  panel.value = 'settings'
 }
 
 async function closePanel() {
@@ -278,10 +292,7 @@ defineExpose({ primaryLabel, back })
             <div class="flex">
               <UiNavButton
                 data-autofocus
-                @click="
-                  play(soundDrawerClose);
-                  closePanel()
-                "
+                @click="cancelClear"
               >
                 Cancel
               </UiNavButton>
@@ -318,6 +329,7 @@ defineExpose({ primaryLabel, back })
               />
               <ActionAccentCycle />
               <UiNavButton
+                ref="startAgainButton"
                 square
                 aria-label="Start again"
                 @click="
