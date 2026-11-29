@@ -35,6 +35,7 @@ onBeforeUnmount(() => preview(false))
     :variant="brief.settings.shortcuts ? 'accent' : 'secondary'"
     :pressed="brief.settings.shortcuts"
     aria-label="Keyboard shortcuts"
+    :data-tip="brief.settings.shortcuts ? 'Shortcuts on' : 'Shortcuts off'"
     @click="toggle"
     @pointerenter="preview(true)"
     @pointerleave="preview(false)"

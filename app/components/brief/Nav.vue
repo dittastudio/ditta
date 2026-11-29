@@ -41,6 +41,8 @@ const emit = defineEmits<{ primary: []; cleared: [] }>()
 const brief = useBriefStore()
 const nav = useTemplateRef('nav')
 const settingsButton = useTemplateRef('settingsButton')
+// The settings row's buttons, for the word above the nav naming the one under the pointer (BriefNavTip)
+const settingsGroup = useTemplateRef('settingsGroup')
 
 const hasPrevious = computed(() => brief.status === 'sent' || (brief.inProgress && brief.stepIndex > 0))
 const position = computed(() => brief.stepIndex + 1)
@@ -315,6 +317,7 @@ defineExpose({ primaryLabel, back })
             <p class="flex-1 pl-3 text-14 font-medium whitespace-nowrap md:text-16">Settings</p>
 
             <div
+              ref="settingsGroup"
               role="group"
               aria-label="Settings"
               class="flex items-center gap-2"
@@ -326,12 +329,14 @@ defineExpose({ primaryLabel, back })
               <ActionAudioToggle
                 data-autofocus
                 highlight
+                :data-tip="isAudioOn ? 'Sound on' : 'Sound off'"
               />
               <ActionAccentCycle />
               <UiNavButton
                 ref="startAgainButton"
                 square
                 aria-label="Start again"
+                data-tip="Start again"
                 @click="
                   play(soundWarning);
                   panel = 'clear'
@@ -451,5 +456,10 @@ defineExpose({ primaryLabel, back })
         </Transition>
       </div>
     </div>
+
+    <BriefNavTip
+      v-if="panel === 'settings'"
+      :group="settingsGroup"
+    />
   </nav>
 </template>

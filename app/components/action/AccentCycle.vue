@@ -32,6 +32,7 @@ function cycle() {
   <UiNavButton
     square
     :aria-label="`Colour: ${name}`"
+    :data-tip="name"
     @click="cycle"
   >
     <span

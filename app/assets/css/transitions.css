@@ -95,6 +95,26 @@
     filter: blur(2px);
   }
 
+  /* The settings tip's word swapping for the next, both centred as the tip glides and resizes under them: the old one
+     blurs out as the new one comes into focus, a touch slower, so they cross through each other */
+  .brief-tip-enter-active {
+    transition:
+      opacity 0.25s var(--ease-outCubic),
+      filter 0.25s var(--ease-outCubic);
+  }
+
+  .brief-tip-leave-active {
+    transition:
+      opacity 0.18s var(--ease-outCubic),
+      filter 0.18s var(--ease-outCubic);
+  }
+
+  .brief-tip-enter-from,
+  .brief-tip-leave-to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+
   /* Reduced motion keeps the fades and drops the movement and blur */
   @media (prefers-reduced-motion: reduce) {
     .brief-rise-enter-from,
