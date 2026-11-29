@@ -39,8 +39,8 @@ export const useBriefStore = defineStore(
     // Cloudflare is showing its box and waiting for a click, so no token comes until there is one
     const turnstileAsking = ref(false)
     const honeypot = ref('')
-    // Preferences from the nav's settings, rather than part of the draft, so Start again leaves them. Each setting has
-    // its own control in the settings row (see BriefSettingShortcuts).
+    // Preferences from the nav's settings, rather than part of the draft, so Start over leaves them. Start again clears
+    // them too (resetSettings). Each setting has its own control in the settings row (see BriefSettingShortcuts).
     // - shortcuts: whether the keyboard shortcut keys show (see UiKbd). Never on touch, whatever it's set to.
     const settings = ref({ ...briefSettingDefaults })
     // While the shortcuts setting is hovered or focused, the keys show faintly. Not persisted.
@@ -158,6 +158,10 @@ export const useBriefStore = defineStore(
       setStatus('confirmed')
     }
 
+    function resetSettings() {
+      settings.value = { ...briefSettingDefaults }
+    }
+
     // Start again, and Start over once a brief has gone: a new brief, from the intro
     function reset() {
       if (sending.value) return
@@ -193,6 +197,7 @@ export const useBriefStore = defineStore(
       turnstileAsking,
       honeypot,
       settings,
+      resetSettings,
       previewShortcuts,
       shortcuts,
       summaryIndex,

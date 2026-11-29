@@ -27,7 +27,7 @@ const soundDrawerOpen = defineSound(drawerOpen)
 const soundDrawerClose = defineSound(drawerClose)
 // Back turns the page the other way from Skip's
 const soundPageExit = defineSound(pageExit)
-const { play, isAudioOn } = useAudio()
+const { play, isAudioOn, mute } = useAudio()
 // Clearing the brief boots it up afresh
 const soundStartup = defineSample('/sounds/winxpstartup.opus')
 watch(isAudioOn, (on) => on && soundStartup.load(), { immediate: true })
@@ -39,6 +39,8 @@ watch(shaking, (now) => {
 const emit = defineEmits<{ primary: []; cleared: [] }>()
 
 const brief = useBriefStore()
+const appStore = useAppStore()
+const music = useBriefMusic()
 const nav = useTemplateRef('nav')
 const settingsButton = useTemplateRef('settingsButton')
 // The settings row's buttons, for the word above the nav naming the one under the pointer (BriefNavTip)
@@ -133,10 +135,16 @@ onClickOutside(nav, () => (panel.value = null))
 // stacks with its hover turn (the `rotate` property), and a full turn lands it looking just as it started.
 const settingsIcon = useTemplateRef<ComponentPublicInstance>('settingsIcon')
 
+// Everything goes back to how a first visit finds it, settings included: the startup sound plays out as the sound
+// goes off, and the music fades.
 function clear() {
   panel.value = null
   soundStartup.play()
   brief.reset()
+  brief.resetSettings()
+  appStore.setAccent('pink')
+  music.stop()
+  mute()
   emit('cleared')
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return

@@ -86,6 +86,11 @@ export const useAudio = () => {
     }
   }
 
+  // Off without the off sound, and anything already playing finishes, as when the brief is cleared back to its intro
+  const mute = () => {
+    isAudioOn.value = false
+  }
+
   const play = (sound: () => void) => {
     if (isAudioOn.value) sound()
   }
@@ -95,5 +100,5 @@ export const useAudio = () => {
     if (event.pointerType === 'mouse') play(sound)
   }
 
-  return { isAudioOn: readonly(isAudioOn), toggle, play, playHover }
+  return { isAudioOn: readonly(isAudioOn), toggle, mute, play, playHover }
 }
