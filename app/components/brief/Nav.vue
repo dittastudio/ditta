@@ -331,6 +331,7 @@ defineExpose({ primaryLabel, back })
                 highlight
                 :data-tip="isAudioOn ? 'Sound on' : 'Sound off'"
               />
+              <BriefSettingMusic />
               <ActionAccentCycle />
               <UiNavButton
                 ref="startAgainButton"

@@ -21,6 +21,14 @@ const brief = useBriefStore()
 useBriefTracking()
 if (!preview) followBriefUrl(useRoute().query.step)
 
+// The music from the settings fades out as the brief is sent, and when it's left
+const music = useBriefMusic()
+watch(
+  () => brief.sending,
+  (sending) => sending && music.stop(),
+)
+onBeforeUnmount(() => music.stop())
+
 // Which screen is showing, keyed so each step (and each restart) mounts fresh
 const root = useTemplateRef('root')
 const isIntro = computed(() => preview || brief.status === 'intro')
