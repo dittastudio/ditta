@@ -5,7 +5,14 @@ import IconKeyboard from '@/assets/icons/keyboard.svg'
 
 // The keyboard shortcuts setting, in the nav's settings row: a keyboard icon that turns the accent while on.
 // Hovering it, or reaching it with Tab, shows the brief's keys faintly (see UiKbd), so it's clear what it turns on.
-// A click to focus doesn't count: the pointer is already previewing.
+// A click to focus doesn't count: the pointer is already previewing. Labelled, it's a pill with its name, as on the
+// brief's intro.
+interface Props {
+  labelled?: boolean
+}
+
+const { labelled = false } = defineProps<Props>()
+
 const brief = useBriefStore()
 
 const soundToggleOn = defineSound(toggleOn)
@@ -31,8 +38,9 @@ onBeforeUnmount(() => preview(false))
 
 <template>
   <UiNavButton
-    square
+    :square="!labelled"
     :variant="brief.settings.shortcuts ? 'accent' : 'secondary'"
+    :class="labelled && ['gap-2', { 'bg-white/7.5': !brief.settings.shortcuts }]"
     :pressed="brief.settings.shortcuts"
     aria-label="Keyboard shortcuts"
     :data-tip="brief.settings.shortcuts ? 'Shortcuts on' : 'Shortcuts off'"
@@ -45,6 +53,10 @@ onBeforeUnmount(() => preview(false))
     <IconKeyboard
       class="size-4.5"
       aria-hidden="true"
+    />
+    <BriefSettingLabel
+      v-if="labelled"
+      text="Keyboard"
     />
   </UiNavButton>
 </template>

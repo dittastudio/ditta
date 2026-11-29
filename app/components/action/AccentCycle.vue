@@ -5,7 +5,14 @@ import { select } from '@@/.web-kits/playful'
 
 // The accent as one swatch, in the brief's settings: each press moves it on to the next (pink, mood, olive, round
 // again) and the site takes it at once. The same choice as the Dock's swatches (ActionAccent), with their sound. Named
-// by the colour it's on, so a press is heard as the new colour. Other UiNavButton props (size) pass through.
+// by the colour it's on, so a press is heard as the new colour. Other UiNavButton props (size) pass through. Labelled,
+// it's a pill with the colour's name, as on the brief's intro.
+interface Props {
+  labelled?: boolean
+}
+
+const { labelled = false } = defineProps<Props>()
+
 const appStore = useAppStore()
 const soundSelect = defineSound(select)
 const { play } = useAudio()
@@ -30,7 +37,8 @@ function cycle() {
 
 <template>
   <UiNavButton
-    square
+    :square="!labelled"
+    :class="labelled && 'gap-2 bg-white/7.5'"
     :aria-label="`Colour: ${name}`"
     :data-tip="name"
     @click="cycle"
@@ -39,6 +47,10 @@ function cycle() {
       ref="swatch"
       class="block size-5 rounded-full bg-accent transition-colors duration-hover ease-outCubic"
       aria-hidden="true"
+    />
+    <BriefSettingLabel
+      v-if="labelled"
+      :text="name"
     />
   </UiNavButton>
 </template>

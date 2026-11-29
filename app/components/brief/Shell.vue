@@ -254,6 +254,24 @@ function onEnter(el: Element) {
                   aria-hidden="true"
                 />
               </button>
+
+              <div
+                v-if="!preview"
+                role="group"
+                aria-label="Settings"
+                class="mt-4 flex flex-wrap justify-center gap-2 md:mt-0"
+              >
+                <BriefSettingShortcuts
+                  labelled
+                  class="max-md:hidden only-touch:hidden"
+                />
+                <ActionAudioToggle
+                  labelled
+                  highlight
+                />
+                <BriefSettingMusic labelled />
+                <ActionAccentCycle labelled />
+              </div>
             </template>
 
             <template v-else>
