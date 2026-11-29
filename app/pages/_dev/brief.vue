@@ -12,7 +12,7 @@ definePageMeta({ tagline: false, theme: 'dark' })
 useSeoMeta({ robots: 'noindex, nofollow' })
 
 const sample: BriefDraft = {
-  services: ['Web Design', 'Other'],
+  services: ['Design', 'Other'],
   servicesOther: 'A brand refresh to go with it',
   business: 'Independent coffee roaster in Hackney',
   objectives: ['Sell online', 'Explain what we do'],

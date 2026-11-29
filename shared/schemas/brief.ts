@@ -11,7 +11,7 @@ const REQUIRED = 'Answer to continue'
 const TOO_LONG = `Keep it under ${BRIEF_TEXT_MAX} characters`
 
 export const briefOptions = {
-  services: ['Web Design', 'Web Build', 'Existing project', 'Other'],
+  services: ['Design', 'Build', 'Existing project', 'Other'],
   objectives: [
     'Improve SEO/GEO',
     'AI integration',

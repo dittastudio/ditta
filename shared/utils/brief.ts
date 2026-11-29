@@ -46,8 +46,8 @@ const briefSteps: BriefStep[] = [
     multiple: true,
     options: briefOptions.services,
     descriptions: {
-      'Web Design': 'Planning, structuring and designing how your website looks and works.',
-      'Web Build': 'Developing, testing and launching your website from a finished design.',
+      Design: 'Planning, structuring and designing how your website looks and works.',
+      Build: 'Developing, testing and launching your website from a finished design.',
       'Existing project': 'You have a site and want help improving it.',
       Other: "Something that isn't listed here.",
     },

@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
   const pad = (text: string) => (long ? `${text} `.repeat(20).slice(0, 199).trim() : text)
 
   const answers = briefAnswersSchema.parse({
-    services: ['Web Design', 'Web Build', 'Other'],
+    services: ['Design', 'Build', 'Other'],
     servicesOther: pad('A brand refresh to go with the new site'),
     business: pad('Independent coffee roaster in Hackney, selling beans online and to cafés'),
     objectives: ['Sell online', 'Explain what we do', 'Update the site ourselves', 'Other'],
