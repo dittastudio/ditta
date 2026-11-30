@@ -68,7 +68,6 @@
     filter: blur(3px);
   }
 
-  /* The nav's Start again button: grows in from just under full size and into focus, and leaves quicker and smaller */
   .brief-pop-enter-active {
     transition:
       opacity 0.3s var(--ease-outQuart),
@@ -115,7 +114,6 @@
     filter: blur(3px);
   }
 
-  /* Reduced motion keeps the fades and drops the movement and blur */
   @media (prefers-reduced-motion: reduce) {
     .brief-rise-enter-from,
     .brief-rise-leave-to,
@@ -170,7 +168,6 @@
     filter: blur(4px);
   }
 
-  /* Only the fade: the space opens at once and closes once the fade is done */
   @media (prefers-reduced-motion: reduce) {
     .brief-open-enter-from,
     .brief-open-leave-to {

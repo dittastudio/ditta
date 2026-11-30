@@ -1,5 +1,3 @@
-// The brief builder's validation, shared by the form (Regle) and the API route (server/api/brief/index.post.ts).
-// See "Validation — Regle + Zod" in docs/plans/brief-builder.md.
 import { z } from 'zod'
 
 // The inputs cap typing at the same lengths. Links get far more room: share and signed links run long, and one cut

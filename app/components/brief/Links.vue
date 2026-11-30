@@ -8,9 +8,7 @@ interface Props {
   notePlaceholder?: string
   // A reminder under links from hosts where files are private until shared
   sharingNudge?: boolean
-  // The first row takes focus as it mounts
   focusOnMount?: boolean
-  // How many rows can be added
   // How many rows can be added (see briefLinkLimits)
   max: number
 }

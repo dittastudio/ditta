@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-// A setting pill's word, on the brief's intro. When it changes (music's track, the colour's name), it blurs out and the
-// new one comes into focus with the timings of the settings tip above the nav (BriefNavTip), though one after the
-// other: once the old word has gone, the pill eases to the new word's width, and the new word fades in as it settles.
 interface Props {
   text: string
 }

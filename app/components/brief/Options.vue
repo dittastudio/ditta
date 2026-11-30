@@ -6,7 +6,6 @@ import { checkbox, radio } from '@@/.web-kits/core'
 interface Props {
   options: readonly string[]
   descriptions?: Partial<Record<string, string>>
-  // A logo before an option card's title, keyed by option
   icons?: Partial<Record<string, Component>>
   multiple?: boolean
 }

@@ -1,7 +1,4 @@
-// The brief's music: each press of its button in settings plays the next of four game themes, and the press after the
-// last turns it off. A track that ends moves on by itself, and the last one ending turns it off. Kept apart from the
-// Sound switch, which is for the UI's clicks and blips: its own AudioContext, so neither turns the other on or off.
-//
+// Its own AudioContext, apart from the UI's Sound switch, so neither turns the other on or off.
 // Tracks stream through <audio> elements rather than being decoded whole into memory as samples are (a few minutes
 // of PCM is tens of MB), and only once they're asked for. They run through Web Audio for the fades, since iOS
 // ignores an element's volume. Two decks, so a press crossfades from one into the other. Each deck is first played

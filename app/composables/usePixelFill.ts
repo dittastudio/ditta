@@ -17,10 +17,9 @@ interface Point {
   y: number
 }
 
-// A picked option fills with accent pixels spreading out from where it was tapped. The option is a grid of cells, each
-// lit at its distance from that point, plus optional noise so the front is ragged, plus a little chance, on an
-// ease-outCubic front. A cell switches in whole steps, never fading. The text turns black cell by cell: a black copy of it shows through the lit cells, the white through the rest. Unpicking dissolves
-// the cells at random, quicker than the fill. Tuned in the Pixel Pick playground.
+// Each cell lights at its distance from the tap on an ease-outCubic front, plus RAGGED noise and SCATTER chance,
+// switching in whole steps rather than fading. A black copy of the text shows through lit cells. Unpicking
+// dissolves at random, quicker. Tuned in the Pixel Pick playground.
 const CELL = 8 // CSS px
 const RAGGED = 0 // cells deep the front is jagged
 const SCATTER = 0.25 // share of a cell's timing that's random rather than distance

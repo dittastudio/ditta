@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 const brief = useBriefStore()
 
-// Every visible question in order, follow-ups straight after their parent
 const rows = computed(() =>
   briefSteps.flatMap((step, stepIndex) =>
     [step, ...visibleFollowUps(step, brief.answers)].map((question) => ({

@@ -189,7 +189,7 @@ onUnmounted(() => {
 
 <style scoped>
 .footer__link {
-  font-size: min(calc(9.5vw + 6px), 177px); /* magic number */
+  font-size: min(calc(9.5vw + 6px), 177px);
 }
 
 .footer__robot {

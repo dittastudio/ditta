@@ -234,7 +234,6 @@ watch(chosen, (index) => {
   if (!dragging.value && !isActive.value) place(Math.max(index, 0))
 })
 
-// The band the handle is on: live while dragging, otherwise the answer
 const shown = computed(() => (dragging.value ? band.value : chosen.value))
 
 // A band's spot along the track, matching where the handle's centre stops

@@ -126,8 +126,8 @@ export function useBriefMorph({ start: startButton, nav, bar }: MorphElements) {
   }
 
   // From Start's box to where the nav is pinned. The bar travels and widens on a spring that overshoots by about 2.5%.
-  // Start's look fades into the nav's glass as it sets off, its outline drawing in from nothing (Start has none); the nav's own parts come in one after another once it's
-  // most of the way there, as the first question does.
+  // Start's look fades into the nav's glass as it sets off, its outline drawing in from nothing (Start has none); the
+  // nav's own parts come in one after another once it's most of the way there, as the first question does.
   function grow(start: DOMRect, startRadius: number) {
     const el = nav()
     const slot = bar()

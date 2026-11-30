@@ -12,7 +12,6 @@ const SHAKE_RESET_DELAY = 500 // ms without a click before the shake settles
 
 export const RAGE_SILENT_HOLD = 2000 // ms a rage lasts with no sound to time it by
 
-// Rapid clicks build a shake; enough of them in a row tips into rage
 export default function useRageClicks({ onFirstClick, onClick, onRage }: Options = {}) {
   const clickTimes: number[] = []
   const inRage = ref(false)

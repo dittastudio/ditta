@@ -263,7 +263,6 @@ const buildLogoSkyline = () => {
   }
 }
 
-// Keeps a smiley centre fully inside the hero
 const clampToHero = (x: number, y: number) => {
   const r = smileyRadius
   return {

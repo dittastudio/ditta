@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-// The speaker in the sound toggles (the Dock's and the brief's settings): its waves pop out one after the other when
-// sound comes on and a cross takes their place when it goes off. While off, it wiggles when the button holding it is
-// hovered, as a nudge to turn it on.
 interface Props {
   on?: boolean
 }

@@ -46,11 +46,9 @@ function onPointerenter(event: PointerEvent) {
   if (event.pointerType === 'mouse') play(soundHover)
 }
 
-// A press on the card would focus its input the way a label does, and the browser would jump the page to bring that
-// input into view: it's the card's top-left corner, off the screen when only the bottom of the card is showing. The
-// card focuses its input without scrolling and then picks it. The input's own clicks (Space, the brief's number keys, the click below) carry on as usual.
-// Focus moved from code would otherwise count as keyboard focus and draw the dashed ring, which a press (any click
-// with a `detail`, its click count) shouldn't.
+// A label-style focus would scroll the page to the input, the card's top-left corner, which can be off screen. So
+// the card focuses it without scrolling, then picks it. `focusVisible` keeps a mouse press (`detail` > 0) from
+// drawing the keyboard ring.
 const input = useTemplateRef('input')
 
 function onClick(event: MouseEvent) {

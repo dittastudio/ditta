@@ -16,12 +16,10 @@ interface Props {
 
 const { introHeading, introCopy, preview = false } = defineProps<Props>()
 
-// The brief's answers and progress, opened at the step in the URL
 const brief = useBriefStore()
 useBriefTracking()
 if (!preview) followBriefUrl(useRoute().query.step)
 
-// The music from the settings fades out as the brief is sent, and when it's left
 const music = useBriefMusic()
 watch(
   () => brief.sending,
@@ -29,7 +27,7 @@ watch(
 )
 onBeforeUnmount(() => music.stop())
 
-// Which screen is showing, keyed so each step (and each restart) mounts fresh
+// Keyed so each step (and each restart) mounts fresh
 const root = useTemplateRef('root')
 const isIntro = computed(() => preview || brief.status === 'intro')
 const isDraft = computed(() => !preview && brief.status === 'draft')
@@ -38,7 +36,6 @@ const screenKey = computed(() =>
   isIntro.value ? 'intro' : isDraft.value ? `step-${brief.stepIndex}-${restarts.value}` : brief.status,
 )
 
-// Start grows into the nav, and the nav shrinks back into Start
 const { play, playHover } = useAudio()
 const soundStartHover = defineSound(hover)
 const soundStart = defineSound(drawerOpen)
@@ -52,10 +49,8 @@ const morph = useBriefMorph({
 })
 const { morphing } = morph
 
-// A step that changes height glides to its new position
 const glide = useBriefGlide()
 
-// The message and shake shown in the nav when something's wrong, cleared as soon as an answer changes
 const error = ref<string | null>(null)
 const shaking = ref(false)
 
@@ -88,7 +83,6 @@ async function focusFirstError() {
   control?.focus()
 }
 
-// The sound for moving on: a save, a page turn for a skip, confetti into review
 const advanceSounds = {
   next: defineSound(save),
   skip: defineSound(pageEnter),
@@ -96,7 +90,6 @@ const advanceSounds = {
   summary: undefined,
 }
 
-// Checks the whole brief, then posts it with the Turnstile token
 const config = useRuntimeConfig().public
 const turnstileReady = !!config.turnstileSiteKey || import.meta.dev
 
@@ -153,7 +146,6 @@ async function send() {
   }
 }
 
-// The main button (Start, Next, Send, Resend, Start over), also on Enter
 const question = useTemplateRef('question')
 const inbox = useTemplateRef('inbox')
 
@@ -179,7 +171,6 @@ async function primary() {
   brief.next()
 }
 
-// Keyboard shortcuts for the main button and Back
 useBriefKeys(root, { primary, back: () => nav.value?.back() })
 
 // Start again wipes the draft, so the first screen mounts fresh

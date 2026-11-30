@@ -1,11 +1,6 @@
 <script lang="ts" setup>
-// The music button's levels, moving with the track: bass, mids and treble, each lighting up to four segments from the
-// bottom. A beat lights its segments at once and they fall back one at a time, so it reads as a crisp, rhythmic meter
-// rather than a jitter, and each segment eases on and off so a step never flickers. Unlit segments stay faint, so the
-// icon keeps its shape in a quiet passage.
-//
-// Drawn straight to the segments each frame, and only those that change, rather than through Vue. It runs only while
-// it's mounted, so only while settings are open and a track is playing. Reduced motion shows the still icon instead.
+// A beat lights its segments at once and they fall back one at a time, so it reads as a rhythmic meter rather than a
+// jitter. Drawn straight to the segments that change each frame, rather than through Vue.
 const ROWS = 4
 const COLUMNS = 3
 // How long a column holds before it drops a segment

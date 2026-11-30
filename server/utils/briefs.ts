@@ -1,5 +1,4 @@
-// The sent briefs in D1 (server/database/migrations), and what ties one to its email link and to the browser that
-// sent it. See "Id vs token vs cookie" in docs/plans/brief-builder.md.
+// See "Id vs token vs cookie" in docs/plans/brief-builder.md
 import type { H3Event } from 'h3'
 import type { BriefAnswers, BriefLinkState } from '#shared/schemas/brief'
 import { briefConfirmEmail, briefCopyEmail, briefTeamEmail } from '../emails/brief'
@@ -61,7 +60,6 @@ export async function sha256(value: string) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
-// A fresh email link token, and what's stored in its place
 export async function newBriefToken(now = Date.now()) {
   const token = randomSecret()
   return { token, tokenHash: await sha256(token), expiresAt: now + BRIEF_TOKEN_TTL_MS }
@@ -104,7 +102,6 @@ export async function ownedBrief(event: H3Event, id: string) {
 export const briefConfirmLink = (event: H3Event, token: string) =>
   `${getRequestURL(event).origin}/brief/confirm?token=${encodeURIComponent(token)}`
 
-// Sends a pending brief its email link
 export async function sendBriefLink(event: H3Event, row: Pick<BriefRow, 'name' | 'email'>, token: string) {
   const answers = { name: row.name } as BriefAnswers
   await sendEmails(event, [{ to: row.email, ...briefConfirmEmail(answers, briefConfirmLink(event, token)) }])

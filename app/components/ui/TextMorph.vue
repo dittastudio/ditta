@@ -30,7 +30,6 @@ const falloffEase = gsap.parseEase('power2.inOut')
 
 // em offsets — negative pulls left (tighter). tuned per font.
 const KERNING_MAP: Record<string, number> = {
-  // ── Cap + Cap ──────────────────────────────────────────────
   AV: -0.08,
   AW: -0.045,
   AT: -0.07,
@@ -43,7 +42,6 @@ const KERNING_MAP: Record<string, number> = {
   LY: -0.07,
   FA: -0.06,
   PA: -0.04,
-  // ── Cap + lower ────────────────────────────────────────────
   Av: -0.08,
   Aw: -0.07,
   Ay: -0.08,
@@ -63,9 +61,7 @@ const KERNING_MAP: Record<string, number> = {
   Ya: -0.07,
   Ye: -0.11,
   Yo: -0.06,
-  // ── Space pairs ────────────────────────────────────────────
   ' W': -0.07,
-  // ── lower + lower ──────────────────────────────────────────
   av: -0.02,
   aw: -0.04,
   ay: -0.04,

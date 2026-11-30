@@ -1,7 +1,4 @@
 import { ensureReady, defineSound, getDestination } from '@web-kits/audio'
-// Available sounds: tap, click, keyPress, toggleOn, toggleOff, checkbox, select,
-// deselect, hover, tabSwitch, expand, collapse, pageEnter, pageExit, success,
-// error, warning, notification, info, copy, send, _delete, undo, pop, swoosh, slide
 import { toggleOn, toggleOff } from '@@/.web-kits/playful'
 
 const isAudioOn = ref(false)

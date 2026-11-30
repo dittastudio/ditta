@@ -2,12 +2,7 @@
 import { useEventListener, useMutationObserver } from '@vueuse/core'
 import { gsap } from 'gsap'
 
-// A word just above the nav naming the button under the pointer (the settings cog, or one in the settings row), and
-// its state where it's a switch (each button's data-tip). It leans from the button's centre a third of the way towards
-// the pointer, its caret staying on the button. Moving along the row it glides to the next button, its word and width
-// morphing, and a beat's grace covers the gaps between them so it doesn't blink out on the way. Mouse only: touch has
-// no hover, and the buttons' own labels serve screen readers.
-//
+// Mouse only: touch has no hover, and the buttons' own labels serve screen readers
 interface Props {
   group: HTMLElement | null
 }

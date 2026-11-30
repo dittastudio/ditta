@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import IconClose from '@/assets/icons/close.svg'
 
-// One link row: the link, and once it has one, a note joined on underneath. The two read as a single box, square
-// where they meet. Each keeps its own errors, stacked under the pair (a message can't sit between joined fields).
+// Errors stack under the pair, as a message can't sit between joined fields
 
 interface Props {
   // 0-based, for the fields' labels
@@ -15,7 +14,6 @@ interface Props {
   // A reminder under links from hosts where files are private until shared
   sharingNudge?: boolean
   focusOnMount?: boolean
-  // Shows the remove button inside the link field
   removable?: boolean
 }
 

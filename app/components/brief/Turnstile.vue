@@ -1,7 +1,5 @@
 <script lang="ts" setup>
-// Cloudflare Turnstile, in managed mode: invisible unless Cloudflare wants a click, when it appears in place.
-// Its token proves to /api/brief that a person sent the brief. Tokens are single-use, so a failed send clears the
-// model and the widget fetches a fresh one.
+// Tokens are single-use, so a failed send clears the model and the widget fetches a fresh one
 
 interface TurnstileOptions {
   sitekey: string

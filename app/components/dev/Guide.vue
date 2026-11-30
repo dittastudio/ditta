@@ -21,13 +21,11 @@ const {
   zIndex = 9999,
 } = defineProps<Props>()
 
-// One reactive boolean per breakpoint. Order preserved (smallest -> largest).
 const breakpointMatches = breakpoints.map((name) => ({
   name,
   matches: useAtMedia(getMediaQuery(name)),
 }))
 
-// Pick the largest matching breakpoint that has a column value defined.
 const activeColumns = computed(() => {
   if (typeof columns === 'number') return columns
 

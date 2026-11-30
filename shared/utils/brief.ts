@@ -1,12 +1,10 @@
-// Brief builder copy and display helpers, shared so the server writes the team email from the same questions.
-// Validation lives in #shared/schemas/brief; the copy follows docs/plans/brief-builder-flow.md.
+// Shared so the server writes the team email from the same questions
 import type { BriefAnswersInput, BriefFieldKey, BriefFollowUpKey, BriefStepKey } from '#shared/schemas/brief'
 import { briefFollowUps, briefOptions, hasValue, isBriefFieldRequired, isFollowUpShown } from '#shared/schemas/brief'
 
 type BriefField = 'cards' | 'text' | 'email' | 'url' | 'links' | 'slider'
 type BriefDraft = Partial<BriefAnswersInput>
 type BriefLinkRow = NonNullable<BriefAnswersInput['references']>[number]
-// What's wrong with each part of a link row, for the fields to show
 interface BriefLinkRowErrors {
   url: string[]
   note: string[]

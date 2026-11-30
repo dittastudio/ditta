@@ -330,7 +330,7 @@
   }
 }
 
-/* New TW way to whitelist classes */
+/* Static, so the variables are emitted for var(--breakpoint-2xl) even though no utility uses them */
 @theme static {
   --breakpoint-2xs: 375px;
   --breakpoint-xs: 480px;

@@ -18,17 +18,12 @@ const { error = null } = defineProps<Props>()
 // Set by the brief when Next is blocked; cleared here once the shake has played
 const shaking = defineModel<boolean>('shaking', { default: false })
 
-// Next being blocked is heard as well as seen
 const soundError = defineSound(errorSound)
-// Start again warns as it asks to be sure (each button's hover sound is UiNavButton's)
 const soundWarning = defineSound(warning)
-// Settings open out of their button and fold back into it with ✕
 const soundDrawerOpen = defineSound(drawerOpen)
 const soundDrawerClose = defineSound(drawerClose)
-// Back turns the page the other way from Skip's
 const soundPageExit = defineSound(pageExit)
 const { play, isAudioOn, mute } = useAudio()
-// Clearing the brief boots it up afresh
 const soundStartup = defineSample('/sounds/winxpstartup.opus')
 watch(isAudioOn, (on) => on && soundStartup.load(), { immediate: true })
 
@@ -74,8 +69,6 @@ const primaryLabel = computed(() => {
   return advanceLabels[brief.advance]
 })
 
-// Enter moves on from any question and sends from the review, and Shift+Enter goes back (see useBriefKeys), announced
-// to assistive tech on the buttons and shown as their keys
 const enterAdvances = computed(() => brief.inProgress)
 
 // Back goes through the browser's history, so the browser's own Back does the same (see useBriefHistory)
@@ -208,7 +201,6 @@ function onPopLeave(el: Element) {
 // aside first and they pop into the space left.
 const pop = { name: 'brief-pop', onBeforeEnter: measureRow, onEnter: () => glideRow(), onLeave: onPopLeave }
 const popLate = { ...pop, enterActiveClass: 'brief-pop-enter-active delay-100 motion-reduce:delay-0' }
-// The row's buttons dim and can't be pressed while the brief is sending
 const whileSending = computed(() => ({
   class: ['flex transition-opacity duration-200 ease-outCubic', { 'opacity-40': brief.sending }],
   inert: brief.sending,

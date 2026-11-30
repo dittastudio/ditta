@@ -3,10 +3,7 @@ import { gsap } from 'gsap'
 import { defineSound } from '@web-kits/audio'
 import { select } from '@@/.web-kits/playful'
 
-// The accent as one swatch, in the brief's settings: each press moves it on to the next (pink, mood, olive, round
-// again) and the site takes it at once. The same choice as the Dock's swatches (ActionAccent), with their sound. Named
-// by the colour it's on, so a press is heard as the new colour. Other UiNavButton props (size) pass through. Labelled,
-// it's a pill with the colour's name, as on the brief's intro.
+// Named by the colour it's on, so a press is heard as the new colour
 interface Props {
   labelled?: boolean
 }

@@ -3,10 +3,8 @@ import { defineSound } from '@web-kits/audio'
 import { toggleOff, toggleOn } from '@@/.web-kits/core'
 import IconKeyboard from '@/assets/icons/keyboard.svg'
 
-// The keyboard shortcuts setting, in the nav's settings row: a keyboard icon that turns the accent while on.
-// Hovering it, or reaching it with Tab, shows the brief's keys faintly (see UiKbd), so it's clear what it turns on.
-// A click to focus doesn't count: the pointer is already previewing. Labelled, it's a pill with its name, as on the
-// brief's intro.
+// Hover or Tab previews the brief's keys (see UiKbd) so it's clear what this turns on. A click to focus doesn't
+// count: the pointer is already previewing.
 interface Props {
   labelled?: boolean
 }

@@ -22,7 +22,8 @@ export const useBriefStore = defineStore(
     const inProgress = computed(() => status.value === 'draft' || status.value === 'intro')
     // Which way the last move went, for the slide direction. Not persisted.
     const direction = ref<1 | -1>(1)
-    // When Start was pressed (or, for a draft from before the intro, the first answer given), so the server can turn away a brief filled in faster than a person could
+    // When Start was pressed (or, for a draft from before the intro, the first answer given), so the server can turn
+    // away a brief filled in faster than a person could
     const startedAt = ref<number | null>(null)
     // Kept for the thank-you screen, since the answers are cleared once the brief has gone
     const sentName = ref('')
@@ -39,9 +40,7 @@ export const useBriefStore = defineStore(
     // Cloudflare is showing its box and waiting for a click, so no token comes until there is one
     const turnstileAsking = ref(false)
     const honeypot = ref('')
-    // Preferences from the nav's settings, rather than part of the draft, so Start over leaves them. Start again clears
-    // them too (resetSettings). Each setting has its own control in the settings row (see BriefSettingShortcuts).
-    // - shortcuts: whether the keyboard shortcut keys show (see UiKbd). Never on touch, whatever it's set to.
+    // Apart from the draft, so Start over leaves them; Start again clears them too (resetSettings)
     const settings = ref({ ...briefSettingDefaults })
     // While the shortcuts setting is hovered or focused, the keys show faintly. Not persisted.
     const previewShortcuts = ref(false)
@@ -112,7 +111,6 @@ export const useBriefStore = defineStore(
       else goTo(stepIndex.value - 1)
     }
 
-    // Start, from the intro: on to the first question
     function start() {
       startedAt.value ??= Date.now()
       direction.value = 1

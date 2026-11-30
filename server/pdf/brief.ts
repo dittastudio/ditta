@@ -1,6 +1,4 @@
-// The confirmed brief as a printable A4 page, rendered to PDF by Cloudflare Browser Run (M5 in
-// docs/plans/brief-builder-milestones.md). Light and minimal: the logo, the brief at a glance, then every answer in
-// the summary's order. The font and logo are embedded (nuxt.config.ts → serverAssets), so nothing is fetched.
+// The font and logo are embedded (nuxt.config.ts → serverAssets), so Browser Run fetches nothing
 import type { BriefAnswers } from '#shared/schemas/brief'
 import type { BriefEmailRow } from '../emails/brief'
 import { escapeHtml, rowFor } from '../emails/brief'

@@ -4,9 +4,6 @@ import { useRegleSchema } from '@regle/schemas'
 import type { BriefResendInput } from '#shared/schemas/brief'
 import { briefResendSchema } from '#shared/schemas/brief'
 
-// Check your inbox: the brief is sent but waits on its email link. This tab watches for the link being clicked,
-// here or on another device, and "Not received your email?" sends it again, to a corrected address if need be. The
-// nav's main button is Resend (see Shell).
 const emit = defineEmits<{ error: [message: string] }>()
 
 const brief = useBriefStore()
@@ -14,7 +11,6 @@ const brief = useBriefStore()
 const POLL_MS = 4000
 const { resendCooldownMs } = useRuntimeConfig().public.brief
 
-// "Not received your email?" opens the tips and the address, which can be fixed before resending
 const open = ref(false)
 const form = reactive<BriefResendInput>({ email: brief.sentEmail })
 const { r$ } = useRegleSchema(form, briefResendSchema)

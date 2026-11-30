@@ -2,8 +2,6 @@
 import { usePreferredReducedMotion } from '@vueuse/core'
 import art from '@/assets/icons/pixel-burger.svg?raw'
 
-// How many burgers have been finished. It goes up with each one's last bite and stays up as the next arrives, and goes
-// back to 0 on Restart.
 const eaten = defineModel<number>('eaten', { default: 0 })
 
 const { width, height, paths, total, remaining, isEmpty, bitesLeft, bite, reset } = useBites(art)
@@ -15,9 +13,7 @@ const canvas = useTemplateRef('canvas')
 const crumbs = useCrumbs(canvas)
 const reducedMotion = usePreferredReducedMotion()
 
-// Leans towards the mouse, like the footer robot and the services computer. On the wrapper round the burger and its
-// caption, so the caption swings with it, and which stays put while each new burger replaces the last, so a fresh one
-// arrives at the same lean.
+// On the wrapper, which stays put as each new burger replaces the last, so a fresh one arrives at the same lean
 useMouseTilt(useTemplateRef('tilt'))
 
 // How long the empty plate waits for the next burger: just past the end of funky-s, with sound on or off
@@ -31,7 +27,6 @@ const GAME_OVER_PAUSE = 800
 const CRUMBS = 9
 const LAST_CRUMBS = 16
 
-// A munch for each bite
 const munch = defineSample('/sounds/munch.opus')
 const funky = defineSample('/sounds/funky-s.opus')
 const pacman = defineSample('/sounds/pacman-beginning.opus')
@@ -84,7 +79,6 @@ onMounted(() => {
 // What it's for isn't obvious, so a caption says so until the first bite
 const bitten = ref(false)
 
-// Squashes a touch with each bite and springs back
 const squashed = ref(false)
 
 function squash() {
@@ -97,7 +91,6 @@ const announcement = ref('')
 let nextBurger: ReturnType<typeof setTimeout> | undefined
 let funkyStart: ReturnType<typeof setTimeout> | undefined
 let gameOver: ReturnType<typeof setTimeout> | undefined
-// Shown once the last burger has gone
 const restartable = ref(false)
 // Holds a new burger small and see-through for a frame, so it has something to scale and fade in from
 const arriving = ref(false)
@@ -159,11 +152,10 @@ function onClick(event: MouseEvent) {
     return
   }
 
-  // The heading above says so (Thanks.vue)
   // Kept, as the model reads the parent's value until it re-renders
   const finished = eaten.value + 1
   eaten.value = finished
-  announcement.value = ''
+  announcement.value = '' // the heading above says so (Thanks.vue)
   funkyStart = setTimeout(() => funky.play(), 250) // once the munch has played
 
   if (finished < BITES_PER_BURGER.length) {

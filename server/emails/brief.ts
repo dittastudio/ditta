@@ -1,5 +1,3 @@
-// The brief builder's emails, as HTML with a plain-text twin: the link that confirms a brief, the team's copy of a
-// confirmed brief, and the client's.
 import type { BriefAnswers } from '#shared/schemas/brief'
 import type { BriefLinkRow, BriefQuestion } from '#shared/utils/brief'
 
@@ -26,7 +24,6 @@ export function rowFor(question: BriefQuestion, answers: BriefAnswers): BriefEma
   }
 }
 
-// Every question shown to the client, in the summary's order
 function rowsFor(answers: BriefAnswers): BriefEmailRow[] {
   return briefSteps.flatMap((step) =>
     [step, ...visibleFollowUps(step, answers)].map((question) => rowFor(question, answers)),
@@ -115,7 +112,6 @@ export function briefTeamEmail(answers: BriefAnswers) {
   }
 }
 
-// To the client, once they've confirmed: their answers, for their records
 export function briefCopyEmail(answers: BriefAnswers) {
   const rows = rowsFor(answers)
   const name = briefFirstName(answers)
@@ -132,7 +128,6 @@ export function briefCopyEmail(answers: BriefAnswers) {
   }
 }
 
-// To the client, when they send: the link that confirms the brief is theirs and sends it to the team
 export function briefConfirmEmail(answers: Pick<BriefAnswers, 'name'>, link: string) {
   const name = briefFirstName(answers)
   const subject = 'Confirm and send your brief to ditta'

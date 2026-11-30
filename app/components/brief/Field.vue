@@ -39,7 +39,6 @@ const optionIcons: Partial<Record<BriefFieldKey, Partial<Record<string, Componen
   } as unknown as Partial<Record<string, Component>>,
 }
 
-// Shows what Regle reports; never validates anything itself
 const errorId = useId()
 const a11y = computed(() => ({
   'aria-labelledby': labelledby,

@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-// The thank-you, once a brief's link has been clicked: at the end of the brief, and on the confirm page
 interface Props {
   name?: string | null
 }

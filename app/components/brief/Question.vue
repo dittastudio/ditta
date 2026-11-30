@@ -24,9 +24,9 @@ const followUps = computed(() => visibleFollowUps(step, brief.answers))
 
 // A follow-up going would hold its space while it fades, and the step would only glide closed after it had, a beat
 // after the answer that closed it. Lifted out of the list where it stands, it fades in place while the step glides
-// closed at once. The last one
-// to go takes the whole list with it, or the list (hidden only once it's empty) would hold its place in the question,
-// gap and all, until the fade was done. Single-argument hooks, so Vue still runs the fade's CSS transition.
+// closed at once. The last one to go takes the whole list with it, or the list (hidden only once it's empty) would
+// hold its place in the question, gap and all, until the fade was done. Single-argument hooks, so Vue still runs the
+// fade's CSS transition.
 const followUpList = useTemplateRef('followUpList')
 
 function onFollowUpLeave(el: Element) {

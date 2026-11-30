@@ -1,7 +1,5 @@
 import { useIntervalFn } from '@vueuse/core'
 
-// Whole seconds until Check your inbox can send the link again, counting down live, and 0 once it can. Ticks only
-// while there's a wait, and starts again whenever a send moves lastSentAt on.
 export function useBriefResendWait() {
   const brief = useBriefStore()
   const seconds = ref(0)
