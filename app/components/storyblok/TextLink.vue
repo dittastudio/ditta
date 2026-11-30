@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { StoryblokVueRichTextProps, StoryblokVueRichTextRenderContext } from '@storyblok/vue'
-import type { Component } from 'vue'
+import type { Component, ComponentPublicInstance } from 'vue'
 import { NuxtLink } from '#components'
 
 interface Props {
@@ -29,11 +29,16 @@ const to = computed(() => {
   return href ?? undefined
 })
 
+const el = useTemplateRef<ComponentPublicInstance>('el')
 const link = shallowRef<Component>(NuxtLink)
 
-// Touch and reduced motion keep the plain CSS underline and never download the plucky string
+// Touch, reduced motion and links that aren't underlined (outside `prose-links`) keep a plain link and never
+// download the plucky string
 onMounted(async () => {
-  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  if (
+    matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches &&
+    getComputedStyle(el.value?.$el).textDecorationLine.includes('underline')
+  ) {
     link.value = (await import('@/components/ui/StringLink.vue')).default
   }
 })
@@ -42,6 +47,7 @@ onMounted(async () => {
 <template>
   <component
     :is="link"
+    ref="el"
     :to="to"
     :target="attrs?.target || undefined"
   >
