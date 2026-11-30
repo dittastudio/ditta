@@ -17,7 +17,7 @@ const rows = computed(() =>
 <template>
   <section class="flex flex-col gap-15 md:gap-24">
     <p class="text-center text-16 opacity-60 text-pretty trim-both md:text-20">
-      Check everything's right before you send it
+      Check everything’s right before you send it
     </p>
 
     <div>

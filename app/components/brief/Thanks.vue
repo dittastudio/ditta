@@ -11,7 +11,7 @@ const firstName = computed(() => briefFirstName({ name: name ?? undefined }))
 // next arrives. The last is game over, after the third (see Burger.vue), and Restart goes back to the first.
 const lines = [
   'Have a burger on us!',
-  'Struth! Fancy another...?',
+  'Strewth! Fancy another…?',
   'Ooo, getting full are we?',
   'Absolute filth, game over.',
 ]
@@ -54,14 +54,14 @@ const current = computed(() => Math.min(eaten.value, lines.length - 1))
       class="text-24 leading-tight text-balance trim-both md:text-28"
       data-crumb-surface="text"
     >
-      Thanks{{ firstName ? `, ${firstName}` : '' }}. We've got your brief.
+      Thanks{{ firstName ? `, ${firstName}` : '' }}. We’ve got your brief.
     </h1>
 
     <p
       class="max-w-[38ch] text-18 opacity-60 md:text-20"
       data-crumb-surface="text"
     >
-      We'll reply within two working days to book a short call. A copy is on its way to your inbox.
+      We’ll reply within two working days to book a short call. A copy is on its way to your inbox.
     </p>
   </section>
 </template>

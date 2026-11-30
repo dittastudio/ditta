@@ -39,7 +39,7 @@ const briefSteps: BriefStep[] = [
   {
     key: 'services',
     title: 'What do you need help with?',
-    hint: 'Select all that apply',
+    hint: 'Select all that apply.',
     field: 'cards',
     multiple: true,
     options: briefOptions.services,
@@ -77,7 +77,7 @@ const briefSteps: BriefStep[] = [
     field: 'cards',
     options: briefOptions.timing,
     descriptions: {
-      ASAP: "You'd like to get started as soon as possible.",
+      ASAP: 'You’d like to get started as soon as possible.',
       '3 months': 'Ready to launch within the next three months.',
       '6 months': 'Ready to launch within the next six months.',
       Other: 'A different timeline, or a fixed date to work to.',
@@ -86,13 +86,13 @@ const briefSteps: BriefStep[] = [
   {
     key: 'references',
     title: 'Who are the main competitors in your space?',
-    hint: 'Links and comments to companies you admire',
+    hint: 'Links and comments to companies you admire.',
     field: 'links',
   },
   {
     // Links only for now: uploads are M6 (docs/plans/brief-builder-milestones.md)
     key: 'files',
-    title: "Is there anything you'd like to share?",
+    title: 'Is there anything you’d like to share?',
     hint: 'Designs, brand guidelines, a brief, anything that helps.',
     field: 'links',
     // Rests on the first, which is also what screen readers hear
@@ -117,14 +117,14 @@ const briefSteps: BriefStep[] = [
   },
   {
     key: 'name',
-    title: "What's your full name?",
+    title: 'What’s your full name?',
     field: 'text',
     autocomplete: 'name',
   },
   {
     key: 'website',
     title: 'And your current website, [name]?',
-    hint: "Skip if you don't have one yet.",
+    hint: 'Skip if you don’t have one yet.',
     field: 'url',
     placeholder: 'acme.com',
     autocomplete: 'url',
@@ -137,7 +137,7 @@ const briefSteps: BriefStep[] = [
   },
   {
     key: 'email',
-    title: "And finally, what's your email?",
+    title: 'And finally, what’s your email?',
     hint: 'So we can reply about your project.',
     field: 'email',
     autocomplete: 'email',

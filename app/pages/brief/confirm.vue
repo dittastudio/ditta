@@ -113,14 +113,14 @@ const buttonClass =
         <template v-else-if="page.state === 'confirmed'">
           <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Your brief has reached us</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
-            It arrived on {{ receivedOn }}. We'll reply within two working days of then.
+            It arrived on {{ receivedOn }}. We’ll reply within two working days of then.
           </p>
         </template>
 
         <template v-else-if="page.state === 'pending'">
           <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Send your brief?</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
-            {{ page.name }}'s brief for {{ page.business }}. Once you confirm, it comes straight to us, and we'll email
+            {{ page.name }}’s brief for {{ page.business }}. Once you confirm, it comes straight to us, and we’ll email
             you a copy.
           </p>
           <button
@@ -155,14 +155,14 @@ const buttonClass =
         <template v-else-if="page.state === 'renewed'">
           <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Check your inbox</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
-            We've sent a new link to <strong class="font-medium text-white">{{ page.email }}</strong>.
+            We’ve sent a new link to <strong class="font-medium text-white">{{ page.email }}</strong>.
           </p>
         </template>
 
         <template v-else-if="page.state === 'capped'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">We can't send another link</h1>
+          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">We can’t send another link</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
-            We've sent this brief's link as many times as we can. You can
+            We’ve sent this brief’s link as many times as we can. You can
             <NuxtLink
               to="/brief"
               class="text-white underline decoration-white/40 underline-offset-4"
@@ -174,9 +174,9 @@ const buttonClass =
         </template>
 
         <template v-else-if="page.state === 'invalid'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">This link doesn't work</h1>
+          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">This link doesn’t work</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
-            If we've emailed you more than once, use the link in the newest email. Otherwise you can
+            If we’ve emailed you more than once, use the link in the newest email. Otherwise you can
             <NuxtLink
               to="/brief"
               class="text-white underline decoration-white/40 underline-offset-4"

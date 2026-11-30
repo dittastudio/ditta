@@ -121,7 +121,7 @@ const layer =
         v-if="sharingNudge && isPrivateByDefault(url)"
         class="text-14 opacity-60 md:text-16"
       >
-        Check it's shared so anyone with the link can view.
+        Check it’s shared so anyone with the link can view.
       </p>
     </Transition>
   </div>

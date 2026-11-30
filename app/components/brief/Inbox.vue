@@ -116,7 +116,7 @@ defineExpose({ resend })
     <h1 class="text-24 leading-tight text-balance trim-both md:text-28">Check your inbox to finish</h1>
 
     <p class="text-18 opacity-60 md:text-20">
-      We've sent a link to <strong class="font-medium text-white">{{ brief.sentEmail }}</strong>. Click it to send your
+      We’ve sent a link to <strong class="font-medium text-white">{{ brief.sentEmail }}</strong>. Click it to send your
       brief to us.
     </p>
 

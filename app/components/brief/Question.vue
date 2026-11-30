@@ -160,7 +160,7 @@ defineExpose({ validate })
       v-if="step.field === 'email'"
       class="-mt-2 text-16 opacity-60 md:-mt-9"
     >
-      We'll only use this to reply about your project. See our
+      We’ll only use this to reply about your project. See our
       <NuxtLink
         to="/privacy-policy"
         target="_blank"
