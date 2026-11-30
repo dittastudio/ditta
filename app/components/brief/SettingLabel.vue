@@ -1,41 +1,56 @@
 <script lang="ts" setup>
-// A setting pill's word, on the brief's intro. When it changes (music's track, the colour's name), the old word
-// blurs out quickly, the pill eases to the new word's width, and the new word fades in as that width settles.
+// A setting pill's word, on the brief's intro. When it changes (music's track, the colour's name), it blurs out and the
+// new one comes into focus with the timings of the settings tip above the nav (BriefNavTip), though one after the
+// other: once the old word has gone, the pill eases to the new word's width, and the new word fades in as it settles.
 interface Props {
   text: string
 }
 
 const { text } = defineProps<Props>()
 
+const box = useTemplateRef('box')
+const reducedMotion = useAtMedia('(prefers-reduced-motion: reduce)')
+
 let from = 0
 
-function onBeforeLeave(el: Element) {
-  from = el.getBoundingClientRect().width
+// The laid-out width, not the one on screen: the button scales down while it's pressed, and measuring through that
+// would start the tween a few percent narrow, a jump on every click
+const widthOf = (el: Element) => Number.parseFloat(getComputedStyle(el).width)
+
+function onBeforeLeave() {
+  if (box.value) from = widthOf(box.value)
 }
 
 function onEnter(el: Element) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const to = el.getBoundingClientRect().width
+  if (reducedMotion.value || !box.value) return
+  const to = widthOf(el)
   const easing = getComputedStyle(el).getPropertyValue('--ease-outCubic')
-  el.animate({ width: [`${from}px`, `${to}px`] }, { duration: 250, easing })
+  // It holds the old width until the old word has faded (brief-tip's leave), then eases, nearly settled as the new
+  // one fades in
+  box.value.animate({ width: [`${from}px`, `${to}px`] }, { duration: 300, delay: 180, easing, fill: 'backwards' })
 }
 </script>
 
 <template>
-  <Transition
-    mode="out-in"
-    enter-active-class="transition-[opacity,filter] delay-150 duration-hover ease-outCubic"
-    leave-active-class="transition-[opacity,filter] duration-100 ease-outCubic"
-    enter-from-class="opacity-0 blur-2xs"
-    leave-to-class="opacity-0 blur-2xs"
-    @before-leave="onBeforeLeave"
-    @enter="onEnter"
+  <span
+    ref="box"
+    class="inline-grid justify-items-start *:col-start-1 *:row-start-1"
   >
-    <span
-      :key="text"
-      class="inline-block whitespace-nowrap"
+    <Transition
+      name="brief-tip"
+      enter-active-class="brief-tip-enter-active delay-300"
+      enter-from-class="opacity-0 blur-2xs"
+      leave-to-class="opacity-0 blur-2xs"
+      :css="!reducedMotion"
+      @before-leave="onBeforeLeave"
+      @enter="onEnter"
     >
-      {{ text }}
-    </span>
-  </Transition>
+      <span
+        :key="text"
+        class="whitespace-nowrap"
+      >
+        {{ text }}
+      </span>
+    </Transition>
+  </span>
 </template>
