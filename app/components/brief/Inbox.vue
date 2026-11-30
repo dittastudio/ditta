@@ -8,6 +8,8 @@ const emit = defineEmits<{ error: [message: string] }>()
 
 const brief = useBriefStore()
 
+const fakeSend = useBriefFakeSend()
+
 const POLL_MS = 4000
 const { resendCooldownMs } = useRuntimeConfig().public.brief
 
@@ -39,7 +41,7 @@ const gone = () => sendAgain('That link has run out. Send your brief again.')
 
 async function check() {
   const id = brief.briefId
-  if (!id || brief.sending) return
+  if (!id || brief.sending || fakeSend.on) return
   // A late answer for a brief that's no longer the one waiting here (edited, resent or left)
   const current = () => brief.briefId === id && brief.status === 'sent' && !brief.sending
   try {
@@ -77,11 +79,17 @@ async function resend() {
   if (brief.lastSentAt + resendCooldownMs > Date.now()) return
 
   brief.sending = true
+  const minimum = briefSendingMinimum()
   try {
-    const sent = await $fetch(`/api/brief/${brief.briefId}/resend`, {
-      method: 'POST',
-      body: { email: open.value ? form.email : brief.sentEmail } satisfies BriefResendInput,
-    })
+    const email = open.value ? form.email : brief.sentEmail
+    const sent = await (
+      fakeSend.on
+        ? fakeSend.fake({ status: 'sent' as const, email })
+        : $fetch(`/api/brief/${brief.briefId}/resend`, {
+            method: 'POST',
+            body: { email } satisfies BriefResendInput,
+          })
+    ).finally(() => minimum)
     if (sent.status === 'confirmed') return brief.markConfirmed()
 
     brief.sentEmail = sent.email

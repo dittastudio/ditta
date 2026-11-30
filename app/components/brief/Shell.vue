@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useEventListener } from '@vueuse/core'
+import { until, useEventListener } from '@vueuse/core'
 import { defineSound } from '@web-kits/audio'
 import type { BriefSubmitInput } from '#shared/schemas/brief'
 import { briefAnswersSchema } from '#shared/schemas/brief'
@@ -92,6 +92,7 @@ const advanceSounds = {
 
 const config = useRuntimeConfig().public
 const turnstileReady = !!config.turnstileSiteKey || import.meta.dev
+const fakeSend = useBriefFakeSend()
 
 async function send() {
   if (brief.sending) return
@@ -110,32 +111,42 @@ async function send() {
   }
 
   if (!turnstileReady) return fail('The brief isn’t set up to send yet')
-  if (!brief.turnstileToken && brief.turnstileFailed) {
-    return fail('We couldn’t check you’re not a robot. Reload the page and try again.')
-  }
-  // Cloudflare wants a click, which waiting won't give it: point at its box
-  if (!brief.turnstileToken && brief.turnstileAsking) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.querySelector('[data-brief-turnstile]')?.scrollIntoView({
-      block: 'center',
-      behavior: reduce ? 'auto' : 'smooth',
-    })
-    return fail('Tick the box above to show you’re not a robot')
-  }
-  if (!brief.turnstileToken) return fail('Still checking you’re not a robot. Try again in a moment.')
 
   brief.sending = true
+  const minimum = briefSendingMinimum()
   try {
-    const sent = await $fetch('/api/brief', {
-      method: 'POST',
-      body: {
-        id: brief.briefId ?? undefined,
-        answers: result.data,
-        elapsed: brief.startedAt ? Date.now() - brief.startedAt : 0,
-        honeypot: brief.honeypot || undefined,
-        turnstileToken: brief.turnstileToken,
-      } satisfies BriefSubmitInput,
+    // The check starts as Review appears, so a quick Send waits for it rather than failing
+    await until(() => brief.turnstileToken || brief.turnstileFailed || brief.turnstileAsking).toBeTruthy({
+      timeout: 10_000,
     })
+    if (!brief.turnstileToken && brief.turnstileFailed) {
+      return fail('We couldn’t check you’re not a robot. Reload the page and try again.')
+    }
+    // Cloudflare wants a click, which waiting won't give it: point at its box
+    if (!brief.turnstileToken && brief.turnstileAsking) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.querySelector('[data-brief-turnstile]')?.scrollIntoView({
+        block: 'center',
+        behavior: reduce ? 'auto' : 'smooth',
+      })
+      return fail('Tick the box above to show you’re not a robot')
+    }
+    if (!brief.turnstileToken) return fail('Still checking you’re not a robot. Try again in a moment.')
+
+    const sent = await (
+      fakeSend.on
+        ? fakeSend.fake({ id: 'fake-send', email: result.data.email })
+        : $fetch('/api/brief', {
+            method: 'POST',
+            body: {
+              id: brief.briefId ?? undefined,
+              answers: result.data,
+              elapsed: brief.startedAt ? Date.now() - brief.startedAt : 0,
+              honeypot: brief.honeypot || undefined,
+              turnstileToken: brief.turnstileToken,
+            } satisfies BriefSubmitInput,
+          })
+    ).finally(() => minimum)
     brief.markPending(sent.id, sent.email)
   } catch (failure) {
     brief.turnstileToken = ''

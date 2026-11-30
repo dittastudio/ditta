@@ -227,7 +227,29 @@ function onKeyResize(entry: ResizeObserverEntry) {
 
 useResizeObserver([enterKey, backKey], (entries) => entries.forEach(onKeyResize))
 
-onBeforeUnmount(() => gsap.killTweensOf(items()))
+// Into and out of sending, the primary button's label crossfades and the button eases to its new width, taking
+// what's to its left along with it. The old label is lifted out as it leaves, so the new width is the new label's.
+// Measured before the swap is drawn, then again after with any width still easing cleared.
+const primaryButton = useTemplateRef<ComponentPublicInstance>('primaryButton')
+
+watch(
+  () => brief.sending,
+  async () => {
+    const button = primaryButton.value?.$el as HTMLElement | undefined
+    if (!button || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const from = button.getBoundingClientRect().width
+    await nextTick()
+    gsap.set(button, { clearProps: 'width' })
+    const to = button.getBoundingClientRect().width
+    if (Math.abs(to - from) < 1) return
+    gsap.fromTo(button, { width: from }, { width: to, duration: 0.5, ease: 'elastic.out(1, 1.1)', clearProps: 'width' })
+  },
+  { flush: 'pre' },
+)
+
+const liftLabel = (el: Element) => liftInPlace(el as HTMLElement)
+
+onBeforeUnmount(() => gsap.killTweensOf([...items(), primaryButton.value?.$el]))
 
 // The brief plays the sound that matches the label Next has, and goes back for Shift+Enter (see useBriefKeys)
 defineExpose({ primaryLabel, back })
@@ -396,15 +418,23 @@ defineExpose({ primaryLabel, back })
               class="ml-auto flex flex-row-reverse items-center gap-(--brief-nav-padding)"
             >
               <UiNavButton
+                ref="primaryButton"
                 variant="primary"
-                class="tabular-nums"
+                class="relative overflow-hidden tabular-nums"
                 :class="{ 'shake-once': shaking }"
                 :aria-disabled="resendWaiting || undefined"
                 :aria-keyshortcuts="enterAdvances ? 'Enter' : undefined"
                 @click="emit('primary')"
                 @animationend="shaking = false"
               >
-                {{ primaryLabel }}
+                <Transition
+                  name="brief-rise"
+                  enter-active-class="brief-rise-enter-active delay-60"
+                  @leave="liftLabel"
+                >
+                  <BriefSendingLabel v-if="brief.sending" />
+                  <span v-else>{{ primaryLabel }}</span>
+                </Transition>
                 <BriefKeyHint
                   v-if="enterAdvances"
                   ref="enterKey"
