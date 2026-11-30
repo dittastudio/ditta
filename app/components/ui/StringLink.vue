@@ -37,8 +37,7 @@ watch(canPluck, async (can) => {
   await document.fonts.ready
   await nextTick()
 
-  // Only links that were going to be underlined anyway
-  if (!canPluck.value || !link.value || !getComputedStyle(link.value).textDecorationLine.includes('underline')) return
+  if (!canPluck.value || !link.value) return
 
   measure()
   ready.value = true

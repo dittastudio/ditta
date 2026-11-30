@@ -82,10 +82,11 @@
   & :where(a:hover) {
     color: --alpha(currentColor / 60%);
   }
+}
 
-  & :where(a:visited) {
-    opacity: --alpha(currentColor / 50%);
-  }
+/* The same links, which TextLink.vue turns into pluckable strings */
+@utility prose-string-links {
+  @apply prose-links;
 }
 
 @custom-variant prose-headings {

@@ -32,12 +32,12 @@ const to = computed(() => {
 const el = useTemplateRef<ComponentPublicInstance>('el')
 const link = shallowRef<Component>(NuxtLink)
 
-// Touch, reduced motion and links that aren't underlined (outside `prose-links`) keep a plain link and never
-// download the plucky string
+// Only links inside `prose-string-links` become strings; touch and reduced motion keep the plain underline and
+// never download the plucky string
 onMounted(async () => {
   if (
     matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches &&
-    getComputedStyle(el.value?.$el).textDecorationLine.includes('underline')
+    el.value?.$el.closest('.prose-string-links')
   ) {
     link.value = (await import('@/components/ui/StringLink.vue')).default
   }

@@ -19,7 +19,7 @@ const { block } = defineProps<Props>()
   >
     <div
       v-if="storyblokRichTextContent(block.text)"
-      class="prose prose-links prose-p:text-pretty prose-p:text-title"
+      class="prose prose-string-links prose-p:text-pretty prose-p:text-title"
     >
       <StoryblokText :html="block.text" />
     </div>
