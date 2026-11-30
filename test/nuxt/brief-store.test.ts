@@ -30,6 +30,11 @@ beforeEach(() => {
 describe('a saved brief, loaded', () => {
   test('keeps an answer whose option was reworded', () => {
     expect(saved({ answers: { source: 'From a website you made' } }).answers.source).toBe('Your work')
+    expect(saved({ answers: { services: ['Web Design', 'Web Build', 'Other'] } }).answers.services).toEqual([
+      'Design',
+      'Build',
+      'Other',
+    ])
   })
 
   test('turns a single files link into link rows', () => {

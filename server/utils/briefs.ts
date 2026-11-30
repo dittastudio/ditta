@@ -112,7 +112,8 @@ export const briefChangedError = () =>
 
 // Sends the new link of a brief already updated for it. If the email fails, the brief goes back to how it was before
 // (`before`), so the link it already had still works and the failed try doesn't count towards the wait or the cap.
-// Only while the brief still has the new link: anything that has moved it on since is left alone.
+// Only while the brief still has the new link and is unconfirmed: anything that has moved it on since (another send,
+// or a confirm through a link Resend delivered before failing) is left alone.
 export async function sendBriefLinkOrRestore(
   event: H3Event,
   before: BriefRow,
@@ -125,7 +126,7 @@ export async function sendBriefLinkOrRestore(
     await useBriefDb(event)
       .prepare(
         `UPDATE briefs SET name = ?, email = ?, answers = ?, token_hash = ?, token_expires_at = ?, send_count = ?,
-          last_sent_at = ?, updated_at = ? WHERE id = ? AND token_hash = ?`,
+          last_sent_at = ?, updated_at = ? WHERE id = ? AND token_hash = ? AND status = 'pending'`,
       )
       .bind(
         before.name,

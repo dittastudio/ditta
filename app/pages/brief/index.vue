@@ -20,7 +20,10 @@ const route = useRoute()
 const preview = storyblokEditor(route.query)
 
 const { story } = await useAsyncStoryblok('brief', {
-  api: { version: config.public.STORYBLOK_VERSION === 'published' ? 'published' : 'draft' },
+  api: {
+    version: config.public.STORYBLOK_VERSION === 'published' ? 'published' : 'draft',
+    from_release: typeof route.query._storyblok_release === 'string' ? route.query._storyblok_release : undefined,
+  },
   bridge: { preventClicks: true },
   // Waited for when prerendering, so the link preview has the story's SEO, but never on a navigation in the browser
   lazy: import.meta.client,

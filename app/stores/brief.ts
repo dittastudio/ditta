@@ -83,10 +83,14 @@ export const useBriefStore = defineStore(
       }
     }
 
-    // `files` was a single link before it became link rows, and a `source` option was reworded. Runs when a saved
+    // `files` was a single link before it became link rows, and some options were reworded. Runs when a saved
     // draft is loaded, before dropStaleChoices would drop the old wording.
     function upgradeSavedAnswers() {
       if ((answers.value.source as string | undefined) === 'From a website you made') answers.value.source = 'Your work'
+
+      const renamed: Record<string, string> = { 'Web Design': 'Design', 'Web Build': 'Build' }
+      const services: unknown = answers.value.services
+      if (Array.isArray(services)) answers.value.services = services.map((choice) => renamed[choice] ?? choice)
 
       const files: unknown = answers.value.files
       if (typeof files !== 'string') return
