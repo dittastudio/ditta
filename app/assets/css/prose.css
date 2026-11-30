@@ -74,12 +74,13 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    text-decoration-color: --alpha(currentColor / 50%);
-    transition: opacity var(--transition-duration-hover) var(--ease-outCubic);
+    text-decoration-color: var(--color-accent);
+    transition: color var(--transition-duration-hover) var(--ease-outCubic);
   }
 
+  /* Dims the text only; the underline keeps its own colour */
   & :where(a:hover) {
-    opacity: 0.6;
+    color: --alpha(currentColor / 60%);
   }
 
   & :where(a:visited) {

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import type { StoryblokVueRichTextProps, StoryblokVueRichTextRenderContext } from '@storyblok/vue'
+import type { Component } from 'vue'
+import { NuxtLink } from '#components'
 
 interface Props {
   type: 'link'
@@ -26,13 +28,23 @@ const to = computed(() => {
 
   return href ?? undefined
 })
+
+const link = shallowRef<Component>(NuxtLink)
+
+// Touch and reduced motion keep the plain CSS underline and never download the plucky string
+onMounted(async () => {
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    link.value = (await import('@/components/ui/StringLink.vue')).default
+  }
+})
 </script>
 
 <template>
-  <NuxtLink
+  <component
+    :is="link"
     :to="to"
     :target="attrs?.target || undefined"
   >
     <slot />
-  </NuxtLink>
+  </component>
 </template>

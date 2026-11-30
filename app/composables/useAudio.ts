@@ -15,7 +15,9 @@ const loadSample = (url: string) => {
   let sample = samples.get(url)
 
   if (!sample) {
-    sample = ensureReady().then(async (context) => context.decodeAudioData(await (await fetch(url)).arrayBuffer()))
+    // Downloads while the context starts, rather than after
+    const data = fetch(url).then((response) => response.arrayBuffer())
+    sample = Promise.all([ensureReady(), data]).then(([context, buffer]) => context.decodeAudioData(buffer))
     sample.catch(() => samples.delete(url)) // let a failed load try again
     samples.set(url, sample)
   }
@@ -23,28 +25,29 @@ const loadSample = (url: string) => {
   return sample
 }
 
-// An audio file played through the same output as the synthesised sounds: no <audio> latency, overlapping
-// plays, and stopped when audio is turned off or the component that defined it unmounts.
-export const defineSample = (url: string) => {
+// A buffer played through the same output as the synthesised sounds: no <audio> latency, overlapping plays,
+// and stopped when audio is turned off or the component that defined it unmounts. `output` routes it through a
+// node of its own (e.g. an analyser) on the way.
+export const defineBuffer = <Args extends unknown[]>(
+  getBuffer: (context: AudioContext, ...args: Args) => AudioBuffer | Promise<AudioBuffer>,
+  output: (context: AudioContext) => AudioNode = getDestination,
+) => {
   const playing = new Set<AudioBufferSourceNode>()
-  let stops = 0 // a play still waiting on its sample when this moves on has been stopped
+  let stops = 0 // a play still waiting on its buffer when this moves on has been stopped
 
-  const load = () => {
-    loadSample(url).catch(() => {})
-  }
-
-  // Resolves when the sample ends or is stopped, or straight away if it can't play
-  const play = async () => {
+  // Resolves when the buffer ends or is stopped, or straight away if it can't play
+  const play = async (...args: Args) => {
     if (!isAudioOn.value) return
 
     const stopsAtStart = stops
     const mutesAtStart = mutes
-    const [context, buffer] = await Promise.all([ensureReady(), loadSample(url)]).catch(() => [])
+    const context = await ensureReady().catch(() => undefined)
+    const buffer = context && (await Promise.resolve(getBuffer(context, ...args)).catch(() => undefined))
     if (!context || !buffer || mutes !== mutesAtStart || stops !== stopsAtStart) return
 
     const voice = context.createBufferSource()
     voice.buffer = buffer
-    voice.connect(getDestination())
+    voice.connect(output(context))
     voices.add(voice)
     playing.add(voice)
 
@@ -65,8 +68,13 @@ export const defineSample = (url: string) => {
 
   if (getCurrentScope()) onScopeDispose(stop)
 
-  return { load, play, stop }
+  return { play, stop }
 }
+
+export const defineSample = (url: string, output?: (context: AudioContext) => AudioNode) => ({
+  ...defineBuffer(() => loadSample(url), output),
+  load: () => void loadSample(url).catch(() => {}),
+})
 
 export const useAudio = () => {
   const toggle = async () => {
