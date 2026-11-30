@@ -15,9 +15,11 @@ onMounted(async () => {
   taglineReady.value = true
 })
 
+const isDark = computed(() => appStore.getTheme === 'dark' || appStore.getTheme === 'ash')
+
 const taglineClass = computed(() => ({
-  'text-white': appStore.getTheme === 'dark',
-  'text-black': appStore.getTheme !== 'dark',
+  'text-white': isDark.value,
+  'text-black': !isDark.value,
   'opacity-0 scale-95': !taglineReady.value,
   'opacity-100 scale-100': taglineReady.value,
 }))

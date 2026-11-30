@@ -21,6 +21,7 @@ type DockThemes = Themes | 'navigationOpen'
 const dockBgClasses: Record<DockThemes, string> = {
   navigationOpen: 'bg-black outline outline-1 outline-ash',
   dark: 'bg-black/50 outline outline-1 outline-ash',
+  ash: 'bg-black/50 outline outline-1 outline-ash',
   light: 'bg-grey/50 outline outline-1 outline-black/5',
   white: 'bg-grey/50 outline outline-1 outline-black/5',
   pink: 'bg-pink/50 outline outline-1 outline-black/5',
@@ -37,6 +38,7 @@ const dockBgClasses: Record<DockThemes, string> = {
 const dockTextClasses: Record<DockThemes, string> = {
   navigationOpen: 'text-grey',
   dark: 'text-grey',
+  ash: 'text-grey',
   light: 'text-black',
   white: 'text-black',
   pink: 'text-black',
@@ -57,7 +59,7 @@ const { play, playHover } = useAudio()
 
 const appStore = useAppStore()
 const { theme, navigation } = storeToRefs(appStore)
-const isDark = computed(() => theme.value === 'dark')
+const isDark = computed(() => theme.value === 'dark' || theme.value === 'ash')
 const isReady = ref(false)
 const isClosing = ref(false)
 let closingTimer: ReturnType<typeof setTimeout> | null = null
