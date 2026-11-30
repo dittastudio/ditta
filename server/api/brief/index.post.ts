@@ -25,8 +25,18 @@ export default defineEventHandler(async (event) => {
 
   const body = await readValidatedBody(event, (value) => briefSubmitSchema.parse(value))
 
-  // A bot gets the same answer as a person, so it learns nothing from being turned away
-  if (body.honeypot || body.elapsed < MIN_ELAPSED_MS) return { id: crypto.randomUUID(), email: body.answers.email }
+  // A bot gets the same answer as a person, so it learns nothing from being turned away. Only the honeypot: a person
+  // can't see it, but a quick one can beat the timer, and a fake success would lose their brief without a word.
+  if (body.honeypot) return { id: crypto.randomUUID(), email: body.answers.email }
+
+  if (body.elapsed < MIN_ELAPSED_MS) {
+    const wait = Math.ceil((MIN_ELAPSED_MS - body.elapsed) / 1000)
+    setResponseHeader(event, 'Retry-After', wait)
+    throw createError({
+      statusCode: 429,
+      message: `That was quick! Look over your answers and send in ${wait} seconds`,
+    })
+  }
 
   const secret = config.turnstileSecretKey || (import.meta.dev ? TURNSTILE_TEST_SECRET : '')
   if (!secret) throw createError({ statusCode: 500, message: 'The brief isn’t set up to send yet' })

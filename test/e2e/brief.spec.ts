@@ -134,12 +134,13 @@ test.describe('validation', () => {
 })
 
 test.describe('spam checks', () => {
-  test('a brief sent too fast gets a quiet success and sends nothing', async ({ page, context, request }) => {
+  test('a brief sent too fast is asked to wait and sends nothing', async ({ page, context, request }) => {
     const client = await visitor(context)
     await fillBrief(page, client)
     // Without takeYourTime: sent within seconds of starting
     await primary(page, 'Send').click()
-    await expect(page.getByRole('heading', { name: 'Check your inbox to finish' })).toBeVisible()
+    await expect(page.getByRole('alert')).toContainText('That was quick!')
+    await expect(page.getByRole('heading', { name: 'Review your brief' })).toBeVisible()
 
     await page.waitForTimeout(2_000)
     expect(await outbox(request, client.email)).toHaveLength(0)
