@@ -38,12 +38,15 @@ const isGone = (failure: unknown) => (failure as Failure).data?.data?.gone === t
 const gone = () => sendAgain('That link has run out. Send your brief again.')
 
 async function check() {
-  if (!brief.briefId || brief.sending) return
+  const id = brief.briefId
+  if (!id || brief.sending) return
+  // A late answer for a brief that's no longer the one waiting here (edited, resent or left)
+  const current = () => brief.briefId === id && brief.status === 'sent' && !brief.sending
   try {
-    const { status } = await $fetch(`/api/brief/${brief.briefId}/status`)
-    if (status === 'confirmed') brief.markConfirmed()
+    const { status } = await $fetch(`/api/brief/${id}/status`)
+    if (status === 'confirmed' && current()) brief.markConfirmed()
   } catch (failure) {
-    if (isGone(failure)) gone()
+    if (isGone(failure) && current()) gone()
   }
 }
 
@@ -82,6 +85,7 @@ async function resend() {
     if (sent.status === 'confirmed') return brief.markConfirmed()
 
     brief.sentEmail = sent.email
+    brief.setAnswer('email', sent.email)
     brief.lastSentAt = Date.now()
     form.email = sent.email
     r$.$reset()
