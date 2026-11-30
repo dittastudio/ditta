@@ -229,7 +229,7 @@ function onEnter(el: Element) {
           <div
             :key="screenKey"
             :ref="glide.observe"
-            class="flex w-full flex-col gap-8 md:gap-12"
+            class="relative flex w-full flex-col gap-8 md:gap-12"
           >
             <template v-if="isIntro">
               <div class="flex flex-col items-center gap-6 text-center md:gap-10">
@@ -259,7 +259,7 @@ function onEnter(el: Element) {
                 v-if="!preview"
                 role="group"
                 aria-label="Settings"
-                class="mt-4 flex flex-wrap justify-center gap-2 md:mt-0"
+                class="absolute inset-x-0 top-full mt-12 flex flex-wrap justify-center gap-2"
               >
                 <BriefSettingShortcuts
                   labelled
