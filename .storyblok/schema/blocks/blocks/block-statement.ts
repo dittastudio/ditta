@@ -25,12 +25,6 @@ export const blockStatementBlock = defineBlock({
       ],
       type: 'richtext',
     }),
-    defineField('cta', {
-      allow: [
-        'element_cta',
-      ],
-      type: 'bloks',
-    }),
     defineField('theme', {
       datasource: 'themes',
       default_value: 'light',
