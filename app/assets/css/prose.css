@@ -35,22 +35,58 @@
   }
 }
 
+@utility prose-legal {
+  & :where(* + h1, * + h2) {
+    margin-top: 2lh;
+  }
+
+  & :where(* + h3, * + h4, * + h5, * + h6) {
+    margin-top: 1.5lh;
+  }
+
+  & :where(p + ul, p + ol, ul + p, ol + p) {
+    margin-top: 0.75lh;
+  }
+
+  & :where(ul, ol) {
+    padding-left: 1.25em;
+  }
+
+  & :where(ul) {
+    list-style-type: disc;
+  }
+
+  & :where(ol) {
+    list-style-type: decimal;
+  }
+
+  & :where(li + li) {
+    margin-top: 0.4lh;
+  }
+
+  & :where(li)::marker {
+    color: --alpha(currentColor / 50%);
+  }
+}
+
 @utility prose-links {
   & :where(a) {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    text-decoration-color: --alpha(currentColor / 50%);
-    transition: opacity 0.2s var(--ease-out);
+    text-decoration-color: var(--color-accent);
+    transition: color var(--transition-duration-hover) var(--ease-outCubic);
   }
 
+  /* Dims the text only; the underline keeps its own colour */
   & :where(a:hover) {
-    opacity: 0.6;
+    color: --alpha(currentColor / 60%);
   }
+}
 
-  & :where(a:visited) {
-    opacity: --alpha(currentColor / 50%);
-  }
+/* The same links, which TextLink.vue turns into pluckable strings */
+@utility prose-string-links {
+  @apply prose-links;
 }
 
 @custom-variant prose-headings {

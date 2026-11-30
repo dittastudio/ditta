@@ -21,13 +21,11 @@ const {
   zIndex = 9999,
 } = defineProps<Props>()
 
-// One reactive boolean per breakpoint. Order preserved (smallest -> largest).
 const breakpointMatches = breakpoints.map((name) => ({
   name,
   matches: useAtMedia(getMediaQuery(name)),
 }))
 
-// Pick the largest matching breakpoint that has a column value defined.
 const activeColumns = computed(() => {
   if (typeof columns === 'number') return columns
 
@@ -43,9 +41,11 @@ const activeColumns = computed(() => {
 <template>
   <div>
     <input
-      class="peer fixed right-5 bottom-5 size-12 cursor-pointer appearance-none rounded-full bg-white/50 shadow-lg backdrop-blur-md transition-colors duration-200 hover:bg-white/80 checked:bg-white"
+      class="peer fixed top-5 right-5 size-12 cursor-pointer appearance-none rounded-full bg-white/50 shadow-lg backdrop-blur-md transition-colors duration-200 hover:bg-white/80 checked:bg-white"
       :style="{ zIndex: zIndex + 1 }"
       type="checkbox"
+      name="dev_guide"
+      aria-label="Show layout guide"
     />
 
     <div

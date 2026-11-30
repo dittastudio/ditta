@@ -1,15 +1,13 @@
-// Brief builder copy and display helpers, shared so the server writes the team email from the same questions.
-// Validation lives in #shared/schemas/brief; the copy follows docs/plans/brief-builder-flow.md.
+// Shared so the server writes the team email from the same questions
 import type { BriefAnswersInput, BriefFieldKey, BriefFollowUpKey, BriefStepKey } from '#shared/schemas/brief'
 import { briefFollowUps, briefOptions, hasValue, isBriefFieldRequired, isFollowUpShown } from '#shared/schemas/brief'
 
-type BriefField = 'cards' | 'chips' | 'text' | 'email' | 'url' | 'links' | 'slider'
+type BriefField = 'cards' | 'text' | 'email' | 'url' | 'links' | 'slider'
 type BriefDraft = Partial<BriefAnswersInput>
 type BriefLinkRow = NonNullable<BriefAnswersInput['references']>[number]
-
-interface BriefFigure {
-  figure: string
-  unit: string
+interface BriefLinkRowErrors {
+  url: string[]
+  note: string[]
 }
 
 interface BriefQuestion {
@@ -23,8 +21,6 @@ interface BriefQuestion {
   initial?: string
   // A line under an option card's title, keyed by option
   descriptions?: Partial<Record<string, string>>
-  // A big figure with its unit under it in place of an option card's title, keyed by option
-  figures?: Partial<Record<string, BriefFigure>>
   placeholder?: string
   // Shown in turn in place of `placeholder`, for a question that's easier to answer with a few ideas to go on
   placeholders?: readonly string[]
@@ -43,34 +39,34 @@ const briefSteps: BriefStep[] = [
   {
     key: 'services',
     title: 'What do you need help with?',
-    hint: 'Select all that apply',
+    hint: 'Select all that apply.',
     field: 'cards',
     multiple: true,
     options: briefOptions.services,
     descriptions: {
-      'Web Design': 'Planning, organising, and building the visual and interactive layers of a website.',
-      'Web Build': 'Planning, organising, and building the website based on a design.',
-      'Existing project': "You have something already that you'd like us to look at.",
-      Other: 'Anything else that might not be covered here.',
+      Design: 'Planning, structuring and designing how your website looks and works.',
+      Build: 'Developing, testing and launching your website from a finished design.',
+      'Existing project': 'You have a site and want help improving it.',
+      Other: 'Something that isn’t listed here.',
     },
   },
   {
     key: 'business',
     title: 'In a few words, what does your business do?',
-    hint: 'Give us your best elevator pitch 🛗',
+    hint: 'Give us your best elevator pitch.',
     field: 'text',
     placeholders: [
-      'A physio clinic in Ealing',
-      'An architect in Bristol',
-      'Handmade ceramics',
-      'A hotel in the Cotswolds',
-      'Software for accountants',
+      'A skincare brand for sensitive, easily irritated skin',
+      'An independent record label championing new artists',
+      'A Michelin-starred restaurant celebrating seasonal produce',
+      'A film production studio making ads and documentaries',
+      'A sustainable fashion label using only recycled fabrics',
     ],
   },
   {
     key: 'objectives',
     title: 'What are the main objectives for this work?',
-    hint: 'Pick what matters most.',
+    hint: 'Tick every one that fits.',
     field: 'cards',
     multiple: true,
     options: briefOptions.objectives,
@@ -80,24 +76,24 @@ const briefSteps: BriefStep[] = [
     title: 'When would you like your project ready?',
     field: 'cards',
     options: briefOptions.timing,
-    figures: {
-      ASAP: { figure: 'ASAP', unit: 'right away' },
-      '3 months': { figure: '3', unit: 'months' },
-      '6 months': { figure: '6', unit: 'months' },
-      Other: { figure: 'Other', unit: 'something else' },
+    descriptions: {
+      ASAP: 'You’d like to get started as soon as possible.',
+      '3 months': 'Ready to launch within the next three months.',
+      '6 months': 'Ready to launch within the next six months.',
+      Other: 'A different timeline, or a fixed date to work to.',
     },
   },
   {
     key: 'references',
     title: 'Who are the main competitors in your space?',
-    hint: 'Links and comments to companies you admire',
+    hint: 'Links and comments to companies you admire.',
     field: 'links',
   },
   {
     // Links only for now: uploads are M6 (docs/plans/brief-builder-milestones.md)
     key: 'files',
-    title: "Is there anything you'd like to share?",
-    hint: 'Designs, brand guidelines, a brief — anything that helps.',
+    title: 'Is there anything you’d like to share?',
+    hint: 'Designs, brand guidelines, a brief, anything that helps.',
     field: 'links',
     // Rests on the first, which is also what screen readers hear
     placeholders: ['Paste a link', 'figma.com/design/…', 'drive.google.com/…', 'docs.google.com/…', 'dropbox.com/…'],
@@ -107,7 +103,7 @@ const briefSteps: BriefStep[] = [
   {
     key: 'contentStage',
     title: 'At what stage is your content?',
-    hint: 'Things like your about text, service descriptions and photos.',
+    hint: 'Things like product details, your about text, service descriptions and imagery.',
     field: 'cards',
     options: briefOptions.contentStage,
   },
@@ -121,14 +117,14 @@ const briefSteps: BriefStep[] = [
   },
   {
     key: 'name',
-    title: "What's your full name?",
+    title: 'What’s your full name?',
     field: 'text',
     autocomplete: 'name',
   },
   {
     key: 'website',
     title: 'And your current website, [name]?',
-    hint: "Skip if you don't have one yet.",
+    hint: 'Skip if you don’t have one yet.',
     field: 'url',
     placeholder: 'acme.com',
     autocomplete: 'url',
@@ -136,12 +132,12 @@ const briefSteps: BriefStep[] = [
   {
     key: 'source',
     title: 'How did you find us?',
-    field: 'chips',
+    field: 'cards',
     options: briefOptions.source,
   },
   {
     key: 'email',
-    title: "And finally, what's your email?",
+    title: 'And finally, what’s your email?',
     hint: 'So we can reply about your project.',
     field: 'email',
     autocomplete: 'email',
@@ -177,7 +173,12 @@ const hasBriefAnswer = (value: unknown): boolean =>
 
 const isBriefStepRequired = (step: BriefStep) => isBriefFieldRequired(step.key)
 
-const briefFirstName = (answers: BriefDraft) => answers.name?.trim().split(/\s+/)[0] ?? ''
+// Shown with a capital however it was typed ("will" reads "Will"). Only the first letter, so "McKenzie" keeps its
+// own, and only for display: the stored name stays as typed.
+const briefFirstName = (answers: Pick<BriefDraft, 'name'>) => {
+  const first = answers.name?.trim().split(/\s+/)[0] ?? ''
+  return first.charAt(0).toLocaleUpperCase('en-GB') + first.slice(1)
+}
 
 // `[name]` becomes the first name, or `, [name]` is dropped when there isn't one yet
 const personaliseBrief = (title: string, answers: BriefDraft) => {
@@ -251,7 +252,7 @@ const suggestBriefEmail = (email: string): string | null => {
   return local && fix ? `${local}@${fix}` : null
 }
 
-export type { BriefDraft, BriefField, BriefFigure, BriefLinkRow, BriefQuestion, BriefStep }
+export type { BriefDraft, BriefField, BriefLinkRow, BriefLinkRowErrors, BriefQuestion, BriefStep }
 export {
   briefFirstName,
   briefSteps,

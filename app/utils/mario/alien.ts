@@ -1,6 +1,4 @@
-// An alien that crawls Mario's world on its own: up out of the box and right along the text, down onto the bricks,
-// turning on Mario whenever he's on the same line, box or bricks as it. Pure state and stepping, in sprite px per 1/60s frame like
-// physics.ts.
+// Pure state and stepping, in sprite px per 1/60s frame like physics.ts
 import type { Blocks, Box, Ledge, Mario } from '@/utils/mario/physics'
 
 import { HITBOX_INSET, SIZE, findLanding, isSameLedge, ledgeLine, settleOnLedge } from '@/utils/mario/physics'

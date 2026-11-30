@@ -83,7 +83,6 @@ const setStyle = (el: HTMLElement | null | undefined, property: 'transform' | 'c
   el.style[property] = value
 }
 
-// Mario platforming across a block's text and a row of bricks, out of a pipe that rages first
 export default function useMario(el: Elements) {
   const phase = ref<MarioPhase>('hidden')
   const brickCount = ref(0) // enough to span the stage, set when it's measured
@@ -474,7 +473,6 @@ export default function useMario(el: Elements) {
     if (JUMP_KEYS.has(event.key)) input.jump = false
   }
 
-  // On-screen gamepad
   const press = (button: MarioButton) => {
     if (!isPlayable.value) return
 

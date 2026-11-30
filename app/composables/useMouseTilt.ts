@@ -6,11 +6,8 @@ interface Options {
   paused?: Ref<boolean> // holds the last values, for as long as it's true
 }
 
-/**
- * Makes an element follow the mouse, through CSS variables on it: `--tilt` for `rotate-(--tilt)`, plus `--mouse-x-percent`
- * and `--mouse-y-percent`, unitless 0-100 across the viewport. Written straight to the element, so following the mouse
- * never re-renders anything. Left alone off screen, catching up on the way back so it doesn't jump at the next move.
- */
+// Sets `--tilt`, `--mouse-x-percent` and `--mouse-y-percent` (unitless 0-100) on the element directly, so following
+// the mouse never re-renders. Skipped off screen, then caught up on return so it doesn't jump at the next move.
 export const useMouseTilt = (target: MaybeElementRef, { paused }: Options = {}) => {
   const isOnScreen = useElementVisibility(target)
 

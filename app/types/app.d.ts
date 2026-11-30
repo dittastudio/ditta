@@ -4,6 +4,7 @@ type PageBlockTypes = NonNullable<Block<'page'>['blocks']>[number]
 
 type Themes =
   | 'dark'
+  | 'ash'
   | 'light'
   | 'white'
   | 'beige'

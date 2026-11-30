@@ -15,9 +15,11 @@ onMounted(async () => {
   taglineReady.value = true
 })
 
+const isDark = computed(() => appStore.getTheme === 'dark' || appStore.getTheme === 'ash')
+
 const taglineClass = computed(() => ({
-  'text-white': appStore.getTheme === 'dark',
-  'text-black': appStore.getTheme !== 'dark',
+  'text-white': isDark.value,
+  'text-black': !isDark.value,
   'opacity-0 scale-95': !taglineReady.value,
   'opacity-100 scale-100': taglineReady.value,
 }))
@@ -25,12 +27,12 @@ const taglineClass = computed(() => ({
 
 <template>
   <div
-    class="pointer-events-none w-full transition-[opacity,scale] duration-500 ease-out"
+    class="pointer-events-none w-full transition-[opacity,scale] duration-400 ease-outCubic"
     :class="taglineClass"
   >
     <component
       :is="as"
-      class="wrapper text-center text-16 md:text-navigation transition-colors duration-500 ease-outCubic"
+      class="wrapper text-center text-16 md:text-navigation transition-colors duration-fade ease-outCubic"
     >
       <span class="pointer-events-auto">
         {{ text }}

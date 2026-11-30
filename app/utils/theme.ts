@@ -2,6 +2,7 @@ import type { Themes } from '@/types/app'
 
 const themeClasses: Record<Themes, string> = {
   dark: 'bg-black text-grey',
+  ash: 'bg-ash text-grey',
   light: 'bg-grey text-black',
   white: 'bg-white text-black',
   beige: 'bg-beige text-black',
@@ -17,6 +18,7 @@ const themeClasses: Record<Themes, string> = {
 
 const themeTextClasses: Record<Themes, string> = {
   dark: 'text-grey',
+  ash: 'text-grey',
   light: 'text-black',
   white: 'text-black',
   beige: 'text-black',
@@ -32,6 +34,7 @@ const themeTextClasses: Record<Themes, string> = {
 
 const themeBgClasses: Record<Themes, string> = {
   dark: 'bg-black',
+  ash: 'bg-ash',
   light: 'bg-grey',
   white: 'bg-white',
   beige: 'bg-beige',

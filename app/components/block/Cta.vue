@@ -7,7 +7,6 @@ interface Props {
 }
 
 const { block } = defineProps<Props>()
-const button = computed(() => block.button?.[0])
 </script>
 
 <template>
@@ -26,14 +25,24 @@ const button = computed(() => block.button?.[0])
       {{ block.text }}
     </p>
 
-    <StoryblokLink
-      v-if="button?.link"
-      :item="button.link"
+    <div
+      v-if="block.button?.length"
+      class="flex flex-wrap justify-center gap-4"
     >
-      <UiButton
-        :text="button.text"
-        :theme="button.theme as Themes"
-      />
-    </StoryblokLink>
+      <template
+        v-for="button in block.button"
+        :key="button._uid"
+      >
+        <StoryblokLink
+          v-if="button.link"
+          :item="button.link"
+        >
+          <UiButton
+            :text="button.text"
+            :theme="button.theme as Themes"
+          />
+        </StoryblokLink>
+      </template>
+    </div>
   </div>
 </template>
