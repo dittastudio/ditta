@@ -20,10 +20,10 @@ test('a sent brief reaches the team once its link is confirmed, and the waiting 
   await open(confirmPage, link)
   await expect(confirmPage.getByRole('heading', { name: 'Send your brief?' })).toBeVisible()
   await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
-  await expect(confirmPage.getByRole('heading', { name: /We've got your brief/ })).toBeVisible()
+  await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   // The first tab, polling, flips to the thanks
-  await expect(page.getByRole('heading', { name: /We've got your brief/ })).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible({ timeout: 15_000 })
 
   // The emails go after the confirm page is answered
   await expect
@@ -69,11 +69,11 @@ test('a mistyped email is fixed from the inbox, and only the newest link works',
   const newLink = await confirmLink(request, client.email)
   const confirmPage = await context.newPage()
   await open(confirmPage, oldLink)
-  await expect(confirmPage.getByRole('heading', { name: "This link doesn't work" })).toBeVisible()
+  await expect(confirmPage.getByRole('heading', { name: 'This link doesn’t work' })).toBeVisible()
 
   await open(confirmPage, newLink)
   await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
-  await expect(confirmPage.getByRole('heading', { name: /We've got your brief/ })).toBeVisible()
+  await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   // One brief: one email to the team, the copy to the right address only
   await expect
@@ -105,7 +105,7 @@ test('a confirmed link says so when opened again', async ({ page, context, reque
   const confirmPage = await context.newPage()
   await open(confirmPage, await confirmLink(request, client.email))
   await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
-  await expect(confirmPage.getByRole('heading', { name: /We've got your brief/ })).toBeVisible()
+  await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   await confirmPage.reload()
   await expect(confirmPage.getByRole('heading', { name: 'Your brief has reached us' })).toBeVisible()
