@@ -92,8 +92,14 @@ export default defineEventHandler(async (event) => {
     if (existing) await sendBriefLinkOrRestore(event, existing, { name, email }, token)
     else await sendBriefLink(event, { name, email }, token)
   } catch (error) {
-    // A brief new this time goes again with the failed send, so trying again doesn't leave two behind
-    if (!existing) await db.prepare('DELETE FROM briefs WHERE id = ?').bind(id).run()
+    // A brief new this time goes again with the failed send, so trying again doesn't leave two behind. Only while it's
+    // still pending with this send's link: the email may have gone despite the error, and been confirmed already.
+    if (!existing) {
+      await db
+        .prepare("DELETE FROM briefs WHERE id = ? AND status = 'pending' AND token_hash = ?")
+        .bind(id, tokenHash)
+        .run()
+    }
     throw createError({ statusCode: 502, message: 'Your brief didn’t send. Try again.', cause: error })
   }
 

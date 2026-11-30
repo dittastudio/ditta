@@ -27,9 +27,13 @@ export default defineTask({
         .run()
     }
 
-    // Left a few minutes, so a confirm still sending its emails isn't sent twice
+    // Left a few minutes, so a confirm still sending its emails isn't sent twice. In no order, so briefs that keep
+    // failing can't take every turn and hold the rest back.
     const { results } = await db
-      .prepare("SELECT * FROM briefs WHERE status = 'confirmed' AND notified_at IS NULL AND confirmed_at < ? LIMIT 10")
+      .prepare(
+        `SELECT * FROM briefs WHERE status = 'confirmed' AND notified_at IS NULL AND confirmed_at < ?
+          ORDER BY RANDOM() LIMIT 10`,
+      )
       .bind(now - 5 * 60 * 1000)
       .all<BriefRow>()
 
