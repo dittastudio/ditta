@@ -27,13 +27,14 @@ export default defineEventHandler(async (event) => {
   const { token, tokenHash, expiresAt } = await newBriefToken(now)
 
   // The answers keep the email too, so the team and the copy see the corrected one
-  await useBriefDb(event)
+  const updated = await useBriefDb(event)
     .prepare(
       `UPDATE briefs SET email = ?, answers = json_set(answers, '$.email', ?), token_hash = ?, token_expires_at = ?,
-        send_count = send_count + 1, last_sent_at = ?, updated_at = ? WHERE id = ?`,
+        send_count = send_count + 1, last_sent_at = ?, updated_at = ? WHERE id = ? AND status = 'pending' AND token_hash = ?`,
     )
-    .bind(email, email, tokenHash, expiresAt, now, now, id)
+    .bind(email, email, tokenHash, expiresAt, now, now, id, row.token_hash)
     .run()
+  if (!updated.meta.changes) throw briefChangedError()
 
   await sendBriefLinkOrRestore(event, row, { name: row.name, email }, token)
 

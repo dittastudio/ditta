@@ -68,13 +68,15 @@ export default defineEventHandler(async (event) => {
   const id = existing?.id ?? crypto.randomUUID()
 
   if (existing) {
-    await db
+    const updated = await db
       .prepare(
         `UPDATE briefs SET name = ?, email = ?, answers = ?, token_hash = ?, token_expires_at = ?,
-          send_count = send_count + 1, last_sent_at = ?, updated_at = ? WHERE id = ?`,
+          send_count = send_count + 1, last_sent_at = ?, updated_at = ?
+          WHERE id = ? AND status = 'pending' AND token_hash = ?`,
       )
-      .bind(name, email, answers, tokenHash, expiresAt, now, now, id)
+      .bind(name, email, answers, tokenHash, expiresAt, now, now, id, existing.token_hash)
       .run()
+    if (!updated.meta.changes) throw briefChangedError()
   } else {
     await db
       .prepare(

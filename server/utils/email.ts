@@ -13,9 +13,8 @@ export interface OutgoingEmail {
   idempotencyKey?: string
 }
 
-// One email, or several in one batch call. Resend's batch call takes no attachments, so emails with one go one at a
-// time. In `nuxt dev` without NUXT_RESEND_API_KEY they're logged and kept in the dev outbox (for the e2e tests), not
-// sent.
+// One at a time rather than through Resend's batch call, which takes no attachments or idempotency keys. In `nuxt dev`
+// without NUXT_RESEND_API_KEY they're logged and kept in the dev outbox (for the e2e tests), not sent.
 export async function sendEmails(event: H3Event | undefined, emails: OutgoingEmail[]) {
   const config = useRuntimeConfig(event)
 
@@ -44,20 +43,11 @@ export async function sendEmails(event: H3Event | undefined, emails: OutgoingEma
   const headers = { Authorization: `Bearer ${config.resendApiKey}` }
 
   try {
-    if (emails.length > 1 && !emails.some((email) => email.attachments?.length)) {
-      await $fetch('https://api.resend.com/emails/batch', { method: 'POST', headers, body: emails.map(body) })
-      return
-    }
-
     for (const email of emails) {
       await $fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: email.idempotencyKey ? { ...headers, 'Idempotency-Key': email.idempotencyKey } : headers,
         body: body(email),
-      }).catch((error: { status?: number }) => {
-        // Its key was used already, by a send that got through before a later one failed: it has gone
-        if (email.idempotencyKey && error.status === 409) return
-        throw error
       })
     }
   } catch (error) {

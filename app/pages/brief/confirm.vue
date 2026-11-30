@@ -21,7 +21,7 @@ onMounted(() => {
 
 const token = computed(() => (typeof route.query.token === 'string' ? route.query.token : ''))
 
-type PageState = BriefLinkState | { state: 'loading' } | { state: 'renewed'; email: string }
+type PageState = BriefLinkState | { state: 'loading' } | { state: 'renewed'; email: string } | { state: 'capped' }
 
 const page = ref<PageState>({ state: 'loading' })
 // Confirmed by this visit, rather than earlier, which gets the thank-you rather than the date it arrived
@@ -87,7 +87,8 @@ async function renew() {
     if (result.state === 'renewed') page.value = result
     else settle(result)
   } catch (failure) {
-    error.value = messageOf(failure, 'That didn’t send. Try again.')
+    if ((failure as { data?: { data?: { capped?: boolean } } }).data?.data?.capped) page.value = { state: 'capped' }
+    else error.value = messageOf(failure, 'That didn’t send. Try again.')
   } finally {
     busy.value = false
   }
@@ -155,6 +156,20 @@ const buttonClass =
           <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Check your inbox</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             We've sent a new link to <strong class="font-medium text-white">{{ page.email }}</strong>.
+          </p>
+        </template>
+
+        <template v-else-if="page.state === 'capped'">
+          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">We can't send another link</h1>
+          <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
+            We've sent this brief's link as many times as we can. You can
+            <NuxtLink
+              to="/brief"
+              class="text-white underline decoration-white/40 underline-offset-4"
+            >
+              start a new brief</NuxtLink
+            >
+            instead.
           </p>
         </template>
 

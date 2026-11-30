@@ -107,6 +107,10 @@ export async function sendBriefLink(event: H3Event, row: Pick<BriefRow, 'name' |
   await sendEmails(event, [{ to: row.email, ...briefConfirmEmail(answers, briefConfirmLink(event, token)) }])
 }
 
+// A confirm or another send got to the brief between reading it and updating it, so this one sends nothing
+export const briefChangedError = () =>
+  createError({ statusCode: 409, message: 'Your brief has just changed. Reload and try again.' })
+
 // Sends the new link of a brief already updated for it. If the email fails, the brief goes back to how it was before
 // (`before`), so the link it already had still works and the failed try doesn't count towards the wait or the cap.
 // Only while the brief still has the new link: anything that has moved it on since is left alone.
@@ -150,13 +154,15 @@ export async function notifyBrief(db: D1Database, row: BriefRow, event?: H3Event
   // Both emails carry the PDF, or neither does if it couldn't be made
   const pdf = await briefPdf(db, row, event, { hurry })
   const attachments = pdf ? [pdf] : undefined
+  // Resend turns away a key sent again with different content, so a retry whose PDF has come or gone gets its own
+  const keySuffix = pdf ? 'pdf' : 'nopdf'
 
   await sendEmails(event, [
     {
       to: config.brief.to,
       replyTo: row.email,
       attachments,
-      idempotencyKey: `brief-${row.id}-team`,
+      idempotencyKey: `brief-${row.id}-team-${keySuffix}`,
       ...briefTeamEmail(answers),
     },
     // Replies (with files, as the copy invites) go to the team rather than the briefs@ sender
@@ -164,7 +170,7 @@ export async function notifyBrief(db: D1Database, row: BriefRow, event?: H3Event
       to: row.email,
       replyTo: config.brief.to,
       attachments,
-      idempotencyKey: `brief-${row.id}-copy`,
+      idempotencyKey: `brief-${row.id}-copy-${keySuffix}`,
       ...briefCopyEmail(answers),
     },
   ])

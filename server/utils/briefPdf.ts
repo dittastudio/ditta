@@ -54,6 +54,8 @@ export async function briefPdf(
   try {
     const kept = row.pdf_key && bucket ? await bucket.get(row.pdf_key) : null
     if (kept) return { filename, content: toBase64(new Uint8Array(await kept.arrayBuffer())) }
+    // Given up on, so the sweep's email retries don't keep using Browser Run on it
+    if (row.pdf_attempts >= BRIEF_PDF_MAX_ATTEMPTS) return null
 
     const html = await briefPdfHtml(parseBriefAnswers(row), {
       id: row.id,
