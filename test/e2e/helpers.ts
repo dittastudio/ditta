@@ -59,7 +59,7 @@ export async function fillBrief(page: Page, { email, name }: { email: string; na
   await page.getByRole('button', { name: 'Start' }).click()
   await expect(page).toHaveURL(/step=1/)
 
-  await pick(page, 'checkbox', 'Web Design')
+  await pick(page, 'checkbox', 'Design')
   await advance(page, 'Next')
 
   await step(page).getByRole('textbox').fill('Independent coffee roaster in Hackney')

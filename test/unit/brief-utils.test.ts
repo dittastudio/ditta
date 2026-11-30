@@ -51,7 +51,7 @@ describe('hasBriefAnswer and formatBriefAnswer', () => {
   })
 
   test('write answers as a line of text', () => {
-    expect(formatBriefAnswer(['Web Design', 'Web Build'])).toBe('Web Design, Web Build')
+    expect(formatBriefAnswer(['Design', 'Build'])).toBe('Design, Build')
     expect(
       formatBriefAnswer([
         { url: 'acme.com', note: 'Nice shop' },

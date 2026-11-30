@@ -10,7 +10,7 @@ function saved(state: Record<string, unknown>) {
 }
 
 const complete: BriefDraft = {
-  services: ['Web Design'],
+  services: ['Design'],
   business: 'Independent coffee roaster in Hackney',
   objectives: ['Explain what we do'],
   timing: 'ASAP',
@@ -40,8 +40,8 @@ describe('a saved brief, loaded', () => {
   })
 
   test('drops choices that are no longer options, keeping the rest', () => {
-    const brief = saved({ answers: { services: ['Web Design', 'Branding'], objectives: ['Gone'], budget: '£1m' } })
-    expect(brief.answers.services).toEqual(['Web Design'])
+    const brief = saved({ answers: { services: ['Design', 'Branding'], objectives: ['Gone'], budget: '£1m' } })
+    expect(brief.answers.services).toEqual(['Design'])
     expect(brief.answers).not.toHaveProperty('objectives')
     expect(brief.answers).not.toHaveProperty('budget')
   })
@@ -120,7 +120,7 @@ describe('followBriefUrl', () => {
     expect(brief.status).toBe('draft')
     expect(brief.stepIndex).toBe(0)
 
-    brief.setAnswer('services', ['Web Design'])
+    brief.setAnswer('services', ['Design'])
     followBriefUrl('5')
     expect(brief.stepIndex).toBe(1)
   })

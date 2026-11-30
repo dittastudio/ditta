@@ -18,7 +18,7 @@ describe('briefAnswersSchema', () => {
   })
 
   test('requires a follow-up only while it shows', () => {
-    expect(issuesOf({ ...completeAnswers(), services: ['Web Design', 'Other'] })).toEqual([
+    expect(issuesOf({ ...completeAnswers(), services: ['Design', 'Other'] })).toEqual([
       ['servicesOther', 'Answer to continue'],
     ])
     expect(issuesOf({ ...completeAnswers(), timing: 'Other', timingOther: 'By April' })).toEqual([])
@@ -83,7 +83,7 @@ describe('briefAnswersSchema', () => {
 
 describe('briefStepSchemas', () => {
   test('checks only its own question and follow-ups', () => {
-    expect(briefStepSchemas.services.safeParse({ services: ['Web Design'] }).success).toBe(true)
+    expect(briefStepSchemas.services.safeParse({ services: ['Design'] }).success).toBe(true)
     expect(briefStepSchemas.services.safeParse({ services: ['Other'] }).success).toBe(false)
     expect(briefStepSchemas.services.safeParse({ services: ['Other'], servicesOther: 'Brand' }).success).toBe(true)
     expect(briefStepSchemas.website.safeParse({}).success).toBe(true)

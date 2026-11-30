@@ -49,7 +49,7 @@ test('the Visual Editor shows the intro, and leaves a brief in progress alone', 
   await page
     .getByRole('region')
     .first()
-    .getByRole('checkbox', { name: /^Web Design/ })
+    .getByRole('checkbox', { name: /^Design/ })
     .focus()
   await page.keyboard.press('Space')
   await primary(page, 'Next').click()

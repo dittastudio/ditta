@@ -2,7 +2,7 @@ import type { BriefAnswersInput } from '#shared/schemas/brief'
 
 // A brief with every required answer, and nothing optional
 export const completeAnswers = (): BriefAnswersInput => ({
-  services: ['Web Design'],
+  services: ['Design'],
   business: 'Independent coffee roaster in Hackney',
   objectives: ['Explain what we do'],
   timing: 'ASAP',
