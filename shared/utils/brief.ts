@@ -47,7 +47,7 @@ const briefSteps: BriefStep[] = [
       Design: 'Planning, structuring and designing how your website looks and works.',
       Build: 'Developing, testing and launching your website from a finished design.',
       'Existing project': 'You have a site and want help improving it.',
-      Other: "Something that isn't listed here.",
+      Other: 'Something that isn’t listed here.',
     },
   },
   {
@@ -56,11 +56,11 @@ const briefSteps: BriefStep[] = [
     hint: 'Give us your best elevator pitch.',
     field: 'text',
     placeholders: [
-      'A physio clinic in Ealing',
-      'An architect in Bristol',
-      'Handmade ceramics',
-      'A hotel in the Cotswolds',
-      'Software for accountants',
+      'A skincare brand for sensitive, easily irritated skin',
+      'An independent record label championing new artists',
+      'A Michelin-starred restaurant celebrating seasonal produce',
+      'A film production studio making ads and documentaries',
+      'A sustainable fashion label using only recycled fabrics',
     ],
   },
   {
