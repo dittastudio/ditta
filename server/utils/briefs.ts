@@ -107,7 +107,6 @@ export async function sendBriefLink(event: H3Event, row: Pick<BriefRow, 'name' |
   await sendEmails(event, [{ to: row.email, ...briefConfirmEmail(answers, briefConfirmLink(event, token)) }])
 }
 
-// A confirm or another send got to the brief between reading it and updating it, so this one sends nothing
 export const briefChangedError = () =>
   createError({ statusCode: 409, message: 'Your brief has just changed. Reload and try again.' })
 

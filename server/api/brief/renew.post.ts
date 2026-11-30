@@ -8,7 +8,6 @@ export default defineEventHandler(async (event) => {
 
   if (!row || row.status !== 'pending') return briefLinkState(row)
 
-  // Marked, so the page offers a new brief: this one's links are used up, so waiting won't help
   if (row.send_count >= BRIEF_MAX_SENDS) {
     throw createError({ statusCode: 429, message: 'That’s as many links as we can send', data: { capped: true } })
   }
