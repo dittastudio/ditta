@@ -19,7 +19,7 @@ export const blockCtaBlock = defineBlock({
       allow: [
         'element_cta',
       ],
-      maximum: 1,
+      display_name: 'Buttons',
       type: 'bloks',
     }),
     defineField('theme', {
