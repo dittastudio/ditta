@@ -392,14 +392,18 @@ defineExpose({ primaryLabel, back })
               data-brief-nav-part
               class="shrink-0 pl-3 text-14 leading-none tabular-nums"
             >
-              <template v-if="brief.isSummary">Review</template>
+              <span
+                v-if="brief.isSummary"
+                class="font-medium md:text-16"
+                >Review</span
+              >
               <template v-else> {{ position }}<span class="text-grey/40"> / {{ brief.total }}</span> </template>
             </p>
 
             <p
               v-else
               data-brief-nav-part
-              class="shrink-0 pl-3 text-14"
+              class="shrink-0 pl-3 text-14 font-medium md:text-16"
             >
               {{ brief.status === 'sent' ? 'Check your inbox' : 'Brief sent' }}
             </p>
