@@ -77,7 +77,7 @@ watchEffect((onCleanup) => {
   if (reducedMotion.value === 'reduce' || visibility.value !== 'visible') return
 
   // A short first hold: long enough for the step to settle, soon enough that the rotation reads as part of arriving
-  const timer = setTimeout(() => swaps.value++, swaps.value === 0 ? 1500 : 2800)
+  const timer = setTimeout(() => swaps.value++, swaps.value === 0 ? 1500 : 3500)
   onCleanup(() => clearTimeout(timer))
 })
 </script>
@@ -113,7 +113,7 @@ watchEffect((onCleanup) => {
     <div
       v-if="rotates && !model"
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 grid items-center border border-transparent px-5 text-white/40"
+      class="pointer-events-none absolute inset-0 grid grid-cols-1 items-center border border-transparent px-5 text-white/40"
       :class="[small ? 'text-16' : 'text-16 md:text-20', slots.end ? 'pr-14' : '']"
     >
       <Transition
