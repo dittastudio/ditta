@@ -43,7 +43,8 @@ const appStore = useAppStore()
 const music = useBriefMusic()
 const nav = useTemplateRef('nav')
 const settingsButton = useTemplateRef('settingsButton')
-// The settings row's buttons, for the word above the nav naming the one under the pointer (BriefNavTip)
+// The settings row's buttons, for the word above the nav naming the one under the pointer (BriefNavTip). The
+// main row's settings cog has one too, from `group` below.
 const settingsGroup = useTemplateRef('settingsGroup')
 
 const hasPrevious = computed(() => brief.status === 'sent' || (brief.inProgress && brief.stepIndex > 0))
@@ -448,6 +449,7 @@ defineExpose({ primaryLabel, back })
                     ref="settingsButton"
                     square
                     aria-label="Settings"
+                    data-tip="Settings"
                     @click="
                       play(soundDrawerOpen);
                       panel = 'settings'
@@ -469,6 +471,10 @@ defineExpose({ primaryLabel, back })
     <BriefNavTip
       v-if="panel === 'settings'"
       :group="settingsGroup"
+    />
+    <BriefNavTip
+      v-else-if="!panel"
+      :group="group"
     />
   </nav>
 </template>
