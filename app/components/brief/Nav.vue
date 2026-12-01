@@ -397,7 +397,7 @@ defineExpose({ primaryLabel, back })
                 class="font-medium md:text-16"
                 >Review</span
               >
-              <template v-else> {{ position }}<span class="text-grey/40"> / {{ brief.total }}</span> </template>
+              <template v-else> {{ position }}<span class="text-grey/60"> / {{ brief.total }}</span> </template>
             </p>
 
             <p

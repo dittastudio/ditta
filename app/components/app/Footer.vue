@@ -138,6 +138,7 @@ onUnmounted(() => {
         >
           <div
             class="tappable cursor-pointer"
+            aria-hidden="true"
             @mousedown.prevent
             @click="onRobotClick"
           >
