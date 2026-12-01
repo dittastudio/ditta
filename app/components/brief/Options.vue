@@ -7,27 +7,27 @@ interface Props {
   options: readonly string[]
   descriptions?: Partial<Record<string, string>>
   icons?: Partial<Record<string, Component>>
-  multiple?: boolean
+  isMultiple?: boolean
 }
 
-const { options, descriptions = {}, icons = {}, multiple = false } = defineProps<Props>()
+const { options, descriptions = {}, icons = {}, isMultiple = false } = defineProps<Props>()
 const model = defineModel<string | string[] | undefined>()
 
 // Native radios and checkboxes under the cards: they bring the semantics, Space to pick, and arrows between radios.
 // One name per group, so a follow-up's radios never join the question above it.
 const name = useId()
-const type = computed(() => (multiple ? 'checkbox' : 'radio'))
-const role = computed(() => (multiple ? 'group' : 'radiogroup'))
+const type = computed(() => (isMultiple ? 'checkbox' : 'radio'))
+const role = computed(() => (isMultiple ? 'group' : 'radiogroup'))
 
 // Played when someone picks (or unpicks) an option, not when the answer is set from outside
 const soundCheckbox = defineSound(checkbox)
 const soundRadio = defineSound(radio)
 const { play } = useAudio()
-const playPick = () => play(multiple ? soundCheckbox : soundRadio)
+const playPick = () => play(isMultiple ? soundCheckbox : soundRadio)
 
 // A checkbox v-model needs an array to add to, or it binds a single true/false instead
 const selected = computed({
-  get: () => (multiple ? (Array.isArray(model.value) ? model.value : []) : model.value),
+  get: () => (isMultiple ? (Array.isArray(model.value) ? model.value : []) : model.value),
   set: (value) => {
     model.value = value
   },
@@ -43,7 +43,7 @@ const hasIcons = computed(() => options.some((option) => icons[option]))
 const moves: Partial<Record<string, number>> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (!multiple) return
+  if (!isMultiple) return
 
   const inputs = [...(event.currentTarget as HTMLElement).querySelectorAll<HTMLInputElement>('input')]
   const index = inputs.indexOf(event.target as HTMLInputElement)
@@ -86,7 +86,7 @@ const shortcut = (index: number) => (index < 9 ? String(index + 1) : undefined)
       :name="name"
       :value="option"
       :shortcut="shortcut(index)"
-      :invalid="!!$attrs['aria-invalid']"
+      :is-invalid="!!$attrs['aria-invalid']"
       class="flex rounded-10"
       :content-class="[
         'flex w-full flex-col items-start gap-4 md:gap-5',

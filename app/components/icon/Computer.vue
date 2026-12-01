@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 interface Props {
-  inRage?: boolean
+  isRaging?: boolean
   screenSrc?: string
 }
 
-const { inRage, screenSrc = '/imgs/blue-screen.svg' } = defineProps<Props>()
+const { isRaging, screenSrc = '/imgs/blue-screen.svg' } = defineProps<Props>()
 </script>
 
 <template>
@@ -308,14 +308,14 @@ const { inRage, screenSrc = '/imgs/blue-screen.svg' } = defineProps<Props>()
 
     <path
       d="M86 225H66v-9h20v9z"
-      :fill="inRage ? '#FF9800' : '#0F0'"
+      :fill="isRaging ? '#FF9800' : '#0F0'"
     />
     <path
       d="M86 233H66v-8h20v8z"
-      :fill="inRage ? '#B05800' : '#009A01'"
+      :fill="isRaging ? '#B05800' : '#009A01'"
     />
 
-    <template v-if="inRage">
+    <template v-if="isRaging">
       <image
         :href="screenSrc"
         x="95"

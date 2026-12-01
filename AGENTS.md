@@ -24,6 +24,7 @@ Nuxt auto-imports Vue and Nuxt APIs, `app/composables/`, `app/utils/`, `app/comp
 
 - `<script lang="ts" setup>` then `<template>`. Utilities first; add a `<style scoped>` block (with `@reference "@/assets/css/app.css"` when it uses tokens) only for what utilities can't express cleanly: `@keyframes`, `utopia.clamp()` fluid sizes, `v-bind()`/`@property` custom-property plumbing, pseudo-element layers (gradients, masks, backdrops) and selectors that reach outside the component (unscoped).
 - Props: `interface Props` + destructured `defineProps<Props>()`, with JS defaults (`const { required = false } = …`) rather than `withDefaults`.
+- Prop names: sizes are `'small' | 'medium' | 'large'`; booleans are `is…` for a state (`isOpen`), `has…` for a part (`hasIcon`) or a verb phrase for a behaviour (`disableTracking`); the element to render is `as`; class passthroughs are `…Class` typed `HTMLAttributes['class']`.
 - Use Vue 3.5 macros: `defineModel()` (named models where a component binds several values) for two-way binding, `useId()` for linked ids, `useTemplateRef()`, and `defineSlots` / generics where they cut boilerplate.
 - Generic UI goes in `app/components/ui/`; reuse what's there first. Storyblok blocks go in `app/components/storyblok/`, named after the block in PascalCase.
 - `NuxtLink` for internal navigation; CMS multilinks go through `storyblok/Link.vue`.

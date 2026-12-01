@@ -11,8 +11,8 @@ const toggle = () => {
 
 <template>
   <UiNavButton
-    square
-    size="compact"
+    is-square
+    size="small"
     variant="plain"
     :aria-label="navigation ? 'Close Menu' : 'Open Menu'"
     @click="toggle"

@@ -8,12 +8,12 @@ interface Props {
   type: 'radio' | 'checkbox'
   name: string
   shortcut?: string
-  invalid?: boolean
+  isInvalid?: boolean
   // Layout for the label's text, which is drawn twice: white, and a black copy the fill reveals
   contentClass?: HTMLAttributes['class']
 }
 
-const { value, type, name, shortcut, invalid = false, contentClass } = defineProps<Props>()
+const { value, type, name, shortcut, isInvalid = false, contentClass } = defineProps<Props>()
 const model = defineModel<string | string[] | undefined>()
 const emit = defineEmits<{ pick: [] }>()
 
@@ -94,7 +94,7 @@ onMounted(() => pixels.init(checked.value))
     <span
       class="pointer-events-none absolute inset-0 rounded-[inherit] border transition-colors duration-hover ease-outCubic"
       :class="
-        invalid && !checked
+        isInvalid && !checked
           ? 'border-coral'
           : 'border-ash only-hover:group-hover/option:group-not-has-focus-visible/option:border-white/50 group-has-focus-visible/option:border-white'
       "

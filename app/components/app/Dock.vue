@@ -202,7 +202,7 @@ defineExpose({
                 :style="{ '--nav-button-tint': isDark || navigation ? '15%' : '5%' }"
               >
                 <ActionAudioToggle
-                  size="compact"
+                  size="small"
                   variant="plain"
                 />
 
@@ -212,7 +212,7 @@ defineExpose({
 
             <UiExpandable
               :is-open="navigation"
-              :transition-classes="
+              :transition-class="
                 navigation
                   ? 'duration-450 ease-spring-1 motion-reduce:duration-0'
                   : 'duration-quick ease-outCubic motion-reduce:duration-0'

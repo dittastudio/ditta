@@ -204,7 +204,7 @@ const onArrowClick = () => {
           :ceiling="marioCeilingEl"
           :lockup="lockupEl"
           :pipe="arrowLiftEl"
-          :is-raged="marioPhase !== 'hidden'"
+          :is-raging="marioPhase !== 'hidden'"
           @phase="marioPhase = $event"
         />
       </div>

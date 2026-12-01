@@ -110,7 +110,7 @@ onUnmounted(() => {
 
 <template>
   <UiTheme
-    tag="footer"
+    as="footer"
     theme="dark"
     id="contact"
     class="min-h-screen flex"
@@ -150,7 +150,7 @@ onUnmounted(() => {
                 <div class="relative motion-safe:animate-bob">
                   <IconRobot
                     class="w-full h-full"
-                    :in-rage="inRage"
+                    :is-raging="inRage"
                     :flickering-teeth="flickeringTeeth"
                   />
 

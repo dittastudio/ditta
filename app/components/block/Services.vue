@@ -167,7 +167,7 @@ onUnmounted(() => {
               ref="computer"
               class="tappable motion-safe:animate-bob rotate-(--tilt) w-full text-accent cursor-pointer"
               :class="{ pokeable: !inRage }"
-              :in-rage="inRage"
+              :is-raging="inRage"
               :screen-src="rageScreen"
               @mousedown.prevent
               @click="onComputerClick"

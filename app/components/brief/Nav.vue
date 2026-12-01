@@ -351,14 +351,14 @@ defineExpose({ primaryLabel, back })
               />
               <ActionAudioToggle
                 data-autofocus
-                highlight
+                is-highlighted
                 :data-tip="isAudioOn ? 'Sound on' : 'Sound off'"
               />
               <BriefSettingMusic />
               <ActionAccentCycle />
               <UiNavButton
                 ref="startAgainButton"
-                square
+                is-square
                 aria-label="Start again"
                 data-tip="Start again"
                 @click="
@@ -374,7 +374,7 @@ defineExpose({ primaryLabel, back })
 
             <div class="flex">
               <UiNavButton
-                square
+                is-square
                 aria-label="Close settings"
                 @click="
                   play(soundDrawerClose);
@@ -459,7 +459,7 @@ defineExpose({ primaryLabel, back })
                     <BriefKeyHint
                       v-if="enterAdvances"
                       ref="backKey"
-                      shift
+                      has-shift
                       data-brief-back-key
                     />
                   </UiNavButton>
@@ -473,7 +473,7 @@ defineExpose({ primaryLabel, back })
                 >
                   <UiNavButton
                     ref="settingsButton"
-                    square
+                    is-square
                     aria-label="Settings"
                     data-tip="Settings"
                     @click="

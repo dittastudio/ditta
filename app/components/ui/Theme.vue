@@ -2,12 +2,12 @@
 import type { Themes } from '@/types/app'
 
 interface Props {
-  tag?: string
+  as?: string
   theme?: Themes
   id?: string | null
 }
 
-const { tag = 'section', theme, id } = defineProps<Props>()
+const { as = 'section', theme, id } = defineProps<Props>()
 
 const el = useTemplateRef<HTMLElement>('el')
 
@@ -16,7 +16,7 @@ useThemeObserver(el, () => theme)
 
 <template>
   <component
-    :is="tag"
+    :is="as"
     ref="el"
     :id="id"
     :class="theme ? themeClasses[theme] : ''"

@@ -11,14 +11,14 @@ interface Props {
   introHeading: string
   introCopy: string
   // Storyblok's Visual Editor: only the intro shows, and nothing touches the brief this browser has saved
-  preview?: boolean
+  isPreview?: boolean
 }
 
-const { introHeading, introCopy, preview = false } = defineProps<Props>()
+const { introHeading, introCopy, isPreview = false } = defineProps<Props>()
 
 const brief = useBriefStore()
 useBriefTracking()
-if (!preview) followBriefUrl(useRoute().query.step)
+if (!isPreview) followBriefUrl(useRoute().query.step)
 
 const music = useBriefMusic()
 watch(
@@ -29,8 +29,8 @@ onBeforeUnmount(() => music.stop())
 
 // Keyed so each step (and each restart) mounts fresh
 const root = useTemplateRef('root')
-const isIntro = computed(() => preview || brief.status === 'intro')
-const isDraft = computed(() => !preview && brief.status === 'draft')
+const isIntro = computed(() => isPreview || brief.status === 'intro')
+const isDraft = computed(() => !isPreview && brief.status === 'draft')
 const restarts = ref(0)
 const screenKey = computed(() =>
   isIntro.value ? 'intro' : isDraft.value ? `step-${brief.stepIndex}-${restarts.value}` : brief.status,
@@ -161,7 +161,7 @@ const question = useTemplateRef('question')
 const inbox = useTemplateRef('inbox')
 
 async function primary() {
-  if (preview) return
+  if (isPreview) return
   if (brief.status === 'intro') {
     play(soundStart)
     return brief.start()
@@ -258,21 +258,21 @@ function onEnter(el: Element) {
               </button>
 
               <div
-                v-if="!preview"
+                v-if="!isPreview"
                 role="group"
                 aria-label="Settings"
                 class="absolute inset-x-0 top-full mt-12 flex flex-wrap justify-center gap-2"
               >
                 <BriefSettingShortcuts
-                  labelled
+                  is-labelled
                   class="max-md:hidden only-touch:hidden"
                 />
                 <ActionAudioToggle
-                  labelled
-                  highlight
+                  is-labelled
+                  is-highlighted
                 />
-                <BriefSettingMusic labelled />
-                <ActionAccentCycle labelled />
+                <BriefSettingMusic is-labelled />
+                <ActionAccentCycle is-labelled />
               </div>
             </template>
 

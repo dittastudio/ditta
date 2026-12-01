@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
 import { useIntersectionObserver, useResizeObserver } from '@vueuse/core'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -8,18 +9,12 @@ gsap.registerPlugin(ScrollTrigger)
 interface Props {
   duration?: number
   direction?: 'left' | 'right'
-  spacingClasses?: string
+  spacingClass?: HTMLAttributes['class']
   speed?: number
   triggerEl?: HTMLElement | null
 }
 
-const {
-  direction = 'left',
-  duration = 60,
-  spacingClasses = 'gap-20 px-10',
-  speed = 2,
-  triggerEl,
-} = defineProps<Props>()
+const { direction = 'left', duration = 60, spacingClass = 'gap-20 px-10', speed = 2, triggerEl } = defineProps<Props>()
 
 const root = useTemplateRef('root')
 const container = useTemplateRef('container')
@@ -182,7 +177,7 @@ onUnmounted(() => {
           class="ui-ticker__list select-none flex justify-center shrink-0 min-w-full"
         >
           <div
-            :class="spacingClasses"
+            :class="spacingClass"
             class="flex shrink-0 items-center justify-around min-w-full"
           >
             <slot />

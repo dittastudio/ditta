@@ -8,15 +8,15 @@ interface Props {
   // colour and tints on hover by --nav-button-tint, which the bar sets for its theme (see the Dock).
   variant?: 'primary' | 'secondary' | 'danger' | 'accent' | 'plain'
   // A square for an icon alone, rather than as wide as its text
-  square?: boolean
-  // `default` is the brief nav's; `compact` the Dock's, its slimmer bar less its p-1
-  size?: 'default' | 'compact'
+  isSquare?: boolean
+  // `medium` is the brief nav's; `small` the Dock's, its slimmer bar less its p-1
+  size?: 'small' | 'medium'
   // Set, it's a switch, on or off
-  pressed?: boolean
+  isPressed?: boolean
 }
 
-// pressed defaults to undefined rather than false, so a button that isn't a switch doesn't say it's an off one
-const { variant = 'secondary', square = false, size = 'default', pressed = undefined } = defineProps<Props>()
+// isPressed defaults to undefined rather than false, so a button that isn't a switch doesn't say it's an off one
+const { variant = 'secondary', isSquare = false, size = 'medium', isPressed = undefined } = defineProps<Props>()
 
 const variants = {
   primary: 'bg-white/15 text-white only-hover:hover:bg-white/25',
@@ -27,8 +27,8 @@ const variants = {
 }
 
 const sizes = {
-  default: { height: 'h-(--brief-nav-button)', square: 'w-(--brief-nav-button)' },
-  compact: { height: 'h-9', square: 'w-12' },
+  medium: { height: 'h-(--brief-nav-button)', square: 'w-(--brief-nav-button)' },
+  small: { height: 'h-9', square: 'w-12' },
 }
 
 const soundHover = defineSound(hover)
@@ -39,9 +39,9 @@ const { playHover } = useAudio()
   <button
     type="button"
     class="group/button flex shrink-0 items-center justify-center rounded-16 corner-shape-squircle text-14 font-medium whitespace-nowrap transition-[background-color,color,scale] duration-hover ease-outCubic active:scale-96 aria-disabled:pointer-events-none aria-disabled:opacity-40 md:text-16"
-    :class="[variants[variant], sizes[size].height, square ? sizes[size].square : 'px-4']"
-    :role="pressed === undefined ? undefined : 'switch'"
-    :aria-checked="pressed"
+    :class="[variants[variant], sizes[size].height, isSquare ? sizes[size].square : 'px-4']"
+    :role="isPressed === undefined ? undefined : 'switch'"
+    :aria-checked="isPressed"
     @pointerenter="playHover($event, soundHover)"
   >
     <slot />

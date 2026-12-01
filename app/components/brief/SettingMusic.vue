@@ -3,10 +3,10 @@ import IconMusic from '@/assets/icons/music.svg'
 import IconEqualizer from '@/assets/icons/equalizer.svg'
 
 interface Props {
-  labelled?: boolean
+  isLabelled?: boolean
 }
 
-const { labelled = false } = defineProps<Props>()
+const { isLabelled = false } = defineProps<Props>()
 
 const { track, next } = useBriefMusic()
 const reducedMotion = useAtMedia('(prefers-reduced-motion: reduce)')
@@ -14,9 +14,9 @@ const reducedMotion = useAtMedia('(prefers-reduced-motion: reduce)')
 
 <template>
   <UiNavButton
-    :square="!labelled"
+    :is-square="!isLabelled"
     :variant="track ? 'accent' : 'secondary'"
-    :class="labelled && ['gap-2', { 'bg-white/7.5': !track }]"
+    :class="isLabelled && ['gap-2', { 'bg-white/7.5': !track }]"
     :aria-label="track ? `Music: ${track}` : 'Music'"
     :data-tip="track ?? 'Music off'"
     @click="next"
@@ -40,7 +40,7 @@ const reducedMotion = useAtMedia('(prefers-reduced-motion: reduce)')
       </Transition>
     </span>
     <BriefSettingLabel
-      v-if="labelled"
+      v-if="isLabelled"
       :text="track ?? 'Music'"
     />
   </UiNavButton>
