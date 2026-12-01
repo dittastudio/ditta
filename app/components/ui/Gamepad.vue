@@ -4,10 +4,10 @@ import type { MarioButton } from '@/composables/useMario'
 import IconPixelTriangle from '@/assets/icons/pixel-triangle.svg'
 
 interface Props {
-  visible: boolean
+  isVisible: boolean
 }
 
-const { visible } = defineProps<Props>()
+const { isVisible } = defineProps<Props>()
 
 const emit = defineEmits<{
   press: [button: MarioButton]
@@ -41,11 +41,11 @@ const buttonEvents = (button: MarioButton) => ({
 <template>
   <div
     class="fixed inset-x-0 bottom-0 z-40 hidden only-touch:block px-[calc(var(--app-gutter-outer)*0.5)] [-webkit-tap-highlight-color:transparent] pb-[max(--spacing(5),env(safe-area-inset-bottom))] pointer-events-none transition-[translate] duration-300 ease-outCubic"
-    :class="{ 'translate-y-full': !visible }"
+    :class="{ 'translate-y-full': !isVisible }"
   >
     <div
       class="bg-putty p-[calc(var(--app-gutter-outer)*0.5)] rounded-10 touch-none shadow-lg"
-      :class="{ 'pointer-events-auto': visible }"
+      :class="{ 'pointer-events-auto': isVisible }"
       @touchstart.prevent
       @touchend.prevent
     >
@@ -57,7 +57,7 @@ const buttonEvents = (button: MarioButton) => ({
             type="button"
             tabindex="-1"
             class="flex items-center justify-center size-18 bg-black text-white touch-none select-none [-webkit-touch-callout:none] transition-[scale] duration-75 ease-out data-pressed:scale-90 rounded-[3px]"
-            :class="{ 'pointer-events-auto': visible }"
+            :class="{ 'pointer-events-auto': isVisible }"
             :data-pressed="pressed.has(button) || undefined"
             v-on="buttonEvents(button)"
           >
@@ -76,7 +76,7 @@ const buttonEvents = (button: MarioButton) => ({
             type="button"
             tabindex="-1"
             class="relative block size-18 before:absolute before:inset-0 before:border-t-3 before:border-r-3 before:border-t-black/30 before:border-r-black/30 before:rounded-[inherit] after:absolute after:inset-0 after:border-b-3 after:border-l-3 after:border-b-white/40 after:border-l-white/40 after:rounded-[inherit] rounded-full bg-rage touch-none select-none [-webkit-touch-callout:none] transition-[scale] duration-75 ease-out data-pressed:scale-90 shadow-lg"
-            :class="{ 'pointer-events-auto': visible }"
+            :class="{ 'pointer-events-auto': isVisible }"
             :data-pressed="pressed.has('jump') || undefined"
             v-on="buttonEvents('jump')"
           />

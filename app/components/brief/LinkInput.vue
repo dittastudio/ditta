@@ -12,9 +12,9 @@ interface Props {
   placeholders?: readonly string[]
   notePlaceholder?: string
   // A reminder under links from hosts where files are private until shared
-  sharingNudge?: boolean
+  hasSharingNudge?: boolean
   focusOnMount?: boolean
-  removable?: boolean
+  isRemovable?: boolean
 }
 
 const {
@@ -23,9 +23,9 @@ const {
   noteErrors = [],
   placeholders = [],
   notePlaceholder,
-  sharingNudge = false,
+  hasSharingNudge = false,
   focusOnMount = false,
-  removable = false,
+  isRemovable = false,
 } = defineProps<Props>()
 const url = defineModel<string>('url', { default: '' })
 const note = defineModel<string>('note', { default: '' })
@@ -60,7 +60,7 @@ const layer =
           @submit="emit('submit')"
         >
           <template
-            v-if="removable"
+            v-if="isRemovable"
             #end
           >
             <button
@@ -96,7 +96,7 @@ const layer =
                 :aria-label="`Note for link ${index + 1}`"
                 :aria-invalid="noteErrors.length ? true : undefined"
                 :aria-describedby="noteErrors.length ? noteErrorId : undefined"
-                small
+                size="small"
                 @submit="emit('submit')"
               />
             </div>
@@ -118,7 +118,7 @@ const layer =
 
     <Transition name="brief-reveal">
       <p
-        v-if="sharingNudge && isPrivateByDefault(url)"
+        v-if="hasSharingNudge && isPrivateByDefault(url)"
         class="text-14 opacity-60 md:text-16"
       >
         Check it’s shared so anyone with the link can view.

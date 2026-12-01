@@ -1,15 +1,10 @@
 <script lang="ts" setup>
 interface Props {
-  inRage?: boolean
-  legColors?: string[]
-  flickeringLegs?: Set<number>
+  isRaging?: boolean
+  flickeringTeeth?: Set<number>
 }
 
-const {
-  inRage,
-  legColors = ['#FFA4D2', '#FFA4D2', '#FFA4D2', '#FFA4D2', '#FFA4D2', '#FFA4D2'],
-  flickeringLegs = new Set<number>(),
-} = defineProps<Props>()
+const { isRaging, flickeringTeeth = new Set<number>() } = defineProps<Props>()
 </script>
 
 <template>
@@ -17,7 +12,7 @@ const {
     viewBox="0 0 336 278"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    :data-rage="inRage || undefined"
+    :data-rage="isRaging || undefined"
   >
     <rect
       x="51"
@@ -1084,13 +1079,15 @@ const {
       transform="rotate(180 111 233)"
       fill="white"
     />
-    <g>
+    <g
+      class="fill-current"
+      :class="isRaging ? 'text-rage' : 'text-pink'"
+    >
       <rect
         width="8"
         height="22"
         transform="matrix(1 0 0 -1 127 233)"
-        :fill="legColors[0]"
-        :class="{ 'leg-flicker': flickeringLegs.has(0) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(0) }"
       />
       <rect
         x="150"
@@ -1098,8 +1095,7 @@ const {
         width="8"
         height="22"
         transform="rotate(180 150 233)"
-        :fill="legColors[1]"
-        :class="{ 'leg-flicker': flickeringLegs.has(1) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(1) }"
       />
       <rect
         x="165"
@@ -1107,8 +1103,7 @@ const {
         width="8"
         height="22"
         transform="rotate(180 165 233)"
-        :fill="legColors[2]"
-        :class="{ 'leg-flicker': flickeringLegs.has(2) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(2) }"
       />
       <rect
         x="180"
@@ -1116,8 +1111,7 @@ const {
         width="8"
         height="22"
         transform="rotate(180 180 233)"
-        :fill="legColors[3]"
-        :class="{ 'leg-flicker': flickeringLegs.has(3) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(3) }"
       />
       <rect
         x="195"
@@ -1125,8 +1119,7 @@ const {
         width="8"
         height="22"
         transform="rotate(180 195 233)"
-        :fill="legColors[4]"
-        :class="{ 'leg-flicker': flickeringLegs.has(4) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(4) }"
       />
       <rect
         x="210"
@@ -1134,8 +1127,7 @@ const {
         width="8"
         height="22"
         transform="rotate(180 210 233)"
-        :fill="legColors[5]"
-        :class="{ 'leg-flicker': flickeringLegs.has(5) }"
+        :class="{ 'fill-[#0f0]': flickeringTeeth.has(5) }"
       />
     </g>
     <rect
@@ -1302,17 +1294,3 @@ const {
     />
   </svg>
 </template>
-
-<style>
-@keyframes leg-flicker {
-  16.66%,
-  50%,
-  83.33% {
-    fill: #0f0;
-  }
-}
-
-.leg-flicker {
-  animation: leg-flicker 0.3s steps(4, jump-none);
-}
-</style>

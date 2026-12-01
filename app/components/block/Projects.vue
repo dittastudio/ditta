@@ -111,7 +111,7 @@ onUnmounted(() => {
       <div class="sticky top-0">
         <UiTicker
           v-if="block.ticker"
-          spacing-classes="gap-10 px-5"
+          spacing-class="gap-10 px-5"
           :trigger-el="tickerWrapper"
         >
           <template

@@ -41,3 +41,6 @@ logs
 # Playwright (npm run test:e2e)
 test-results
 playwright-report
+
+# Design system inspection reports (local for now)
+ds-inspection/

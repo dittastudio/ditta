@@ -3,14 +3,14 @@
 // held label or button, not any :active ancestor, as body is :active on every click. Showing lives on the outer <kbd>
 // and pressing on the inner key, so the two never fight over opacity.
 // `tone="fixed"`: keys on buttons of different colours (Next, Back) would otherwise read as different sizes.
-// `preview: false`: for keys that leave as the settings row comes in, but would still take their room as they go.
+// `showInPreview: false`: for keys that leave as the settings row comes in, but would still take their room as they go.
 
 interface Props {
   tone?: 'current' | 'fixed'
-  preview?: boolean
+  showInPreview?: boolean
 }
 
-const { tone = 'current', preview = true } = defineProps<Props>()
+const { tone = 'current', showInPreview = true } = defineProps<Props>()
 
 const tones = {
   current: 'bg-current/8 text-10 inset-ring-current/15',
@@ -25,7 +25,7 @@ const visibility =
 
 <template>
   <kbd
-    :class="[visibility, { 'in-data-[shortcuts=preview]:hidden!': !preview }]"
+    :class="[visibility, { 'in-data-[shortcuts=preview]:hidden!': !showInPreview }]"
     aria-hidden="true"
   >
     <span

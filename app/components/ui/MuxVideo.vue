@@ -11,21 +11,12 @@ const emit = defineEmits<Events>()
 
 interface Props {
   playbackId: string
-  primaryColor?: string
-  accentColor?: string
   isCover?: boolean
   disableTracking?: boolean
   lazyLoad?: boolean
 }
 
-const {
-  playbackId,
-  primaryColor = '#fff',
-  accentColor = '#ffa4d2',
-  isCover = false,
-  disableTracking = true,
-  lazyLoad = true,
-} = defineProps<Props>()
+const { playbackId, isCover = false, disableTracking = true, lazyLoad = true } = defineProps<Props>()
 
 const hasPlayed = ref(false)
 const attrs = useAttrs()
@@ -117,8 +108,6 @@ const playVideo = async () => {
       v-bind="attrs"
       :id="playbackId"
       :playback-id="playbackId"
-      :primary-color="primaryColor"
-      :accent-color="accentColor"
       :disable-tracking="disableTracking"
       preload="metadata"
       :class="[

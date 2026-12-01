@@ -8,25 +8,32 @@ interface Props {
   theme?: Themes
   text?: string
   size?: 'large' | 'medium'
-  icon?: boolean
+  hasIcon?: boolean
   /** Which way the arrow points. Pointing left, it comes before the text */
   arrow?: 'up-right' | 'right' | 'left'
   /** Played on hover. A swoosh unless given */
   sound?: SoundDefinition
 }
 
-const { theme = 'light', text, size = 'large', icon = true, arrow = 'up-right', sound = swoosh } = defineProps<Props>()
+const {
+  theme = 'light',
+  text,
+  size = 'large',
+  hasIcon = true,
+  arrow = 'up-right',
+  sound = swoosh,
+} = defineProps<Props>()
 
-const leading = computed(() => icon && arrow === 'left')
+const leading = computed(() => hasIcon && arrow === 'left')
 
 // The side with the icon sits tighter, so the icon's circle has even space round it
 const padding = computed(() => {
   if (size === 'large') {
-    if (!icon) return 'px-5 md:px-6'
+    if (!hasIcon) return 'px-5 md:px-6'
     return leading.value ? 'pl-2.5 md:pl-3.75 pr-5 md:pr-6' : 'pl-5 md:pl-6 pr-2.5 md:pr-3.75'
   }
 
-  if (!icon) return 'px-4'
+  if (!hasIcon) return 'px-4'
   return leading.value ? 'pl-2 pr-4' : 'pl-4 pr-2'
 })
 
@@ -75,7 +82,7 @@ onUnmounted(() => {
     @pointerenter="playHover($event, hoverSound)"
     :class="[
       `ui-button--${size}`,
-      { 'gap-[0.71em]': icon },
+      { 'gap-[0.71em]': hasIcon },
       size === 'large' ? 'py-2.5 md:py-3.75' : 'py-2',
       padding,
       theme ? themeTextClasses[theme as Themes] : '',
@@ -95,10 +102,10 @@ onUnmounted(() => {
 
     <span
       class="ui-button__icon size-[1em] rounded-full aspect-square bg-accent flex items-center justify-center overflow-hidden"
-      :class="{ 'w-0 invisible': !icon, 'order-first': leading }"
+      :class="{ 'w-0 invisible': !hasIcon, 'order-first': leading }"
     >
       <IconPixelArrow
-        v-if="icon"
+        v-if="hasIcon"
         class="ui-button__arrow w-[55%]"
         :class="arrows[arrow].class"
         :style="{ '--fire-x': arrows[arrow].x, '--fire-y': arrows[arrow].y }"

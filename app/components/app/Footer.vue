@@ -41,27 +41,24 @@ watch(isAudioOn, (on) => on && soundRage.load(), { immediate: true })
 
 useMouseTilt(useTemplateRef('robot'))
 
-const LEG_FLICKER_DURATION_MS = 300
-const LEG_COLOR_DEFAULT = '#FFA4D2'
-const LEG_COLOR_RED = '#F00'
-const LEG_COUNT = 6
+const TEETH_FLICKER_DURATION_MS = 300
+const TEETH_COUNT = 6
 
-const legColors = ref<string[]>(Array(LEG_COUNT).fill(LEG_COLOR_DEFAULT))
-const flickeringLegs = ref<Set<number>>(new Set())
+const flickeringTeeth = ref<Set<number>>(new Set())
 
-let legFlickerTimeout: ReturnType<typeof setTimeout> | null = null
+let teethFlickerTimeout: ReturnType<typeof setTimeout> | null = null
 
-const stopLegFlicker = () => {
-  if (legFlickerTimeout) {
-    clearTimeout(legFlickerTimeout)
-    legFlickerTimeout = null
+const stopTeethFlicker = () => {
+  if (teethFlickerTimeout) {
+    clearTimeout(teethFlickerTimeout)
+    teethFlickerTimeout = null
   }
-  flickeringLegs.value = new Set()
+  flickeringTeeth.value = new Set()
 }
 
-const randomLegIndices = () => {
+const randomTeethIndices = () => {
   const count = Math.floor(randomBetween(3, 7))
-  const indices = [...Array(LEG_COUNT).keys()]
+  const indices = [...Array(TEETH_COUNT).keys()]
 
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
@@ -71,35 +68,29 @@ const randomLegIndices = () => {
   return new Set(indices.slice(0, count))
 }
 
-const startLegFlicker = () => {
-  if (legFlickerTimeout) clearTimeout(legFlickerTimeout)
+const startTeethFlicker = () => {
+  if (teethFlickerTimeout) clearTimeout(teethFlickerTimeout)
 
-  flickeringLegs.value = randomLegIndices()
-  legFlickerTimeout = setTimeout(() => {
-    flickeringLegs.value = new Set()
-    legFlickerTimeout = null
-  }, LEG_FLICKER_DURATION_MS)
+  flickeringTeeth.value = randomTeethIndices()
+  teethFlickerTimeout = setTimeout(() => {
+    flickeringTeeth.value = new Set()
+    teethFlickerTimeout = null
+  }, TEETH_FLICKER_DURATION_MS)
 }
 
 let rageTimeout: ReturnType<typeof setTimeout> | null = null
 
 const onRage = () => {
-  stopLegFlicker()
-  legColors.value = Array(LEG_COUNT).fill(LEG_COLOR_RED)
+  stopTeethFlicker()
   playRage()
 }
 
 const onClick = () => {
-  startLegFlicker()
+  startTeethFlicker()
   playRobot()
 }
 
-const { inRage, shakeClass, click: onRobotClick, resetRage: resetRageClicks } = useRageClicks({ onClick, onRage })
-
-const resetRage = () => {
-  resetRageClicks()
-  legColors.value = Array(LEG_COUNT).fill(LEG_COLOR_DEFAULT)
-}
+const { inRage, shakeClass, click: onRobotClick, resetRage } = useRageClicks({ onClick, onRage })
 
 const playRage = async () => {
   if (!isAudioOn.value) {
@@ -113,13 +104,13 @@ const playRage = async () => {
 
 onUnmounted(() => {
   if (rageTimeout) clearTimeout(rageTimeout)
-  stopLegFlicker()
+  stopTeethFlicker()
 })
 </script>
 
 <template>
   <UiTheme
-    tag="footer"
+    as="footer"
     theme="dark"
     id="contact"
     class="min-h-screen flex"
@@ -147,6 +138,7 @@ onUnmounted(() => {
         >
           <div
             class="tappable cursor-pointer"
+            aria-hidden="true"
             @mousedown.prevent
             @click="onRobotClick"
           >
@@ -159,9 +151,8 @@ onUnmounted(() => {
                 <div class="relative motion-safe:animate-bob">
                   <IconRobot
                     class="w-full h-full"
-                    :in-rage="inRage"
-                    :leg-colors="legColors"
-                    :flickering-legs="flickeringLegs"
+                    :is-raging="inRage"
+                    :flickering-teeth="flickeringTeeth"
                   />
 
                   <span class="footer__eye footer__eye--left" />

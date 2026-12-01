@@ -6,10 +6,10 @@ import IconKeyboard from '@/assets/icons/keyboard.svg'
 // Hover or Tab previews the brief's keys (see UiKbd) so it's clear what this turns on. A click to focus doesn't
 // count: the pointer is already previewing.
 interface Props {
-  labelled?: boolean
+  isLabelled?: boolean
 }
 
-const { labelled = false } = defineProps<Props>()
+const { isLabelled = false } = defineProps<Props>()
 
 const brief = useBriefStore()
 
@@ -36,10 +36,10 @@ onBeforeUnmount(() => preview(false))
 
 <template>
   <UiNavButton
-    :square="!labelled"
+    :is-square="!isLabelled"
     :variant="brief.settings.shortcuts ? 'accent' : 'secondary'"
-    :class="labelled && ['gap-2', { 'bg-white/7.5': !brief.settings.shortcuts }]"
-    :pressed="brief.settings.shortcuts"
+    :class="isLabelled && ['gap-2', { 'bg-white/7.5': !brief.settings.shortcuts }]"
+    :is-pressed="brief.settings.shortcuts"
     aria-label="Keyboard shortcuts"
     :data-tip="brief.settings.shortcuts ? 'Shortcuts on' : 'Shortcuts off'"
     @click="toggle"
@@ -53,7 +53,7 @@ onBeforeUnmount(() => preview(false))
       aria-hidden="true"
     />
     <BriefSettingLabel
-      v-if="labelled"
+      v-if="isLabelled"
       text="Keyboard"
     />
   </UiNavButton>

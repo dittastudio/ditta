@@ -2,31 +2,31 @@
 interface Props {
   variant?: 'secondary' | 'plain'
   // Turns the accent while on, as the brief's settings do
-  highlight?: boolean
+  isHighlighted?: boolean
   // A pill with its name rather than a square, as on the brief's intro
-  labelled?: boolean
+  isLabelled?: boolean
 }
 
-const { variant = 'secondary', highlight = false, labelled = false } = defineProps<Props>()
+const { variant = 'secondary', isHighlighted = false, isLabelled = false } = defineProps<Props>()
 
 const { isAudioOn, toggle } = useAudio()
 </script>
 
 <template>
   <UiNavButton
-    :square="!labelled"
-    :variant="highlight && isAudioOn ? 'accent' : variant"
-    :class="labelled && ['gap-2', { 'bg-white/7.5': !isAudioOn }]"
-    :pressed="isAudioOn"
+    :is-square="!isLabelled"
+    :variant="isHighlighted && isAudioOn ? 'accent' : variant"
+    :class="isLabelled && ['gap-2', { 'bg-white/7.5': !isAudioOn }]"
+    :is-pressed="isAudioOn"
     aria-label="Sound"
     @click="toggle"
   >
     <IconSound
-      :on="isAudioOn"
+      :is-on="isAudioOn"
       class="size-4.5"
     />
     <BriefSettingLabel
-      v-if="labelled"
+      v-if="isLabelled"
       text="Sound"
     />
   </UiNavButton>

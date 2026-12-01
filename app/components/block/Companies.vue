@@ -33,7 +33,7 @@ const { block } = defineProps<Props>()
       >
         <UiTicker
           v-if="ticker.items?.length"
-          spacing-classes="gap-10 px-5 md:gap-20 md:px-10"
+          spacing-class="gap-10 px-5 md:gap-20 md:px-10"
           :direction="index % 2 === 0 ? 'left' : 'right'"
           :speed="0.1"
         >
