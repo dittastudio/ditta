@@ -22,7 +22,7 @@ Nuxt auto-imports Vue and Nuxt APIs, `app/composables/`, `app/utils/`, `app/comp
 
 ## Vue components
 
-- `<script lang="ts" setup>` then `<template>`, no `<style>` block.
+- `<script lang="ts" setup>` then `<template>`. Utilities first; add a `<style scoped>` block (with `@reference "@/assets/css/app.css"` when it uses tokens) only for what utilities can't express cleanly: `@keyframes`, `utopia.clamp()` fluid sizes, `v-bind()`/`@property` custom-property plumbing, pseudo-element layers (gradients, masks, backdrops) and selectors that reach outside the component (unscoped).
 - Props: `interface Props` + destructured `defineProps<Props>()`, with JS defaults (`const { required = false } = …`) rather than `withDefaults`.
 - Use Vue 3.5 macros: `defineModel()` (named models where a component binds several values) for two-way binding, `useId()` for linked ids, `useTemplateRef()`, and `defineSlots` / generics where they cut boilerplate.
 - Generic UI goes in `app/components/ui/`; reuse what's there first. Storyblok blocks go in `app/components/storyblok/`, named after the block in PascalCase.
@@ -33,7 +33,7 @@ Nuxt auto-imports Vue and Nuxt APIs, `app/composables/`, `app/utils/`, `app/comp
 
 Tokens live in the `@theme` block of `app/assets/css/app.css`, which imports `fonts.css`, `resets.css`, `transitions.css`, `utils.css` (custom variants) and `page.css`.
 
-- **Every colour, spacing, breakpoint, font, size and easing comes from `@theme`.** Tailwind's defaults are reset (`--color-*: initial` etc.), so only defined tokens exist. Add a missing token to `@theme` first.
+- **Every colour, spacing, breakpoint, font, size and easing comes from `@theme`.** Tailwind's defaults are reset (`--color-*: initial` etc.), so only defined tokens exist. Add a missing token to `@theme` first. Illustrations in `app/components/icon/` keep their artwork's own fills; colours they take from outside (props, state) are still tokens.
 - Spacing base is 4px (`p-4` = 16px).
 - Breakpoints `2xs xs sm md lg xl 2xl` mirror `app/utils/breakpoints.ts` (which also feeds `@nuxt/image`); keep both in sync.
 - Variants: `only-hover:`, `only-touch:`.
