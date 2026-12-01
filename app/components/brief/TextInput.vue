@@ -113,7 +113,7 @@ watchEffect((onCleanup) => {
     <div
       v-if="rotates && !model"
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 grid grid-cols-1 items-center border border-transparent px-5 text-white/60"
+      class="pointer-events-none absolute inset-0 grid grid-cols-1 items-center border border-transparent px-5 text-white/40"
       :class="[size === 'small' ? 'text-16' : 'text-16 md:text-20', slots.end ? 'pr-14' : '']"
     >
       <Transition
