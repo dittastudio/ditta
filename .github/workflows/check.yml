@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: '24'
+          node-version-file: .node-version
           cache: true
       # vp install runs `nuxt prepare` (postinstall), which generates the .nuxt tsconfigs vp check type-checks against
       - run: vp check
@@ -47,7 +47,7 @@ jobs:
       - if: steps.changes.outputs.brief == 'true'
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: '24'
+          node-version-file: .node-version
           cache: true
       - if: steps.changes.outputs.brief == 'true'
         id: playwright
