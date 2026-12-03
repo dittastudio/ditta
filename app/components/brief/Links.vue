@@ -119,13 +119,13 @@ function onPaste(index: number, event: ClipboardEvent) {
       >
         <div class="min-h-0">
           <div class="pt-5">
-            <button
-              type="button"
-              class="text-subheading font-regular opacity-60 transition-opacity duration-hover ease-outCubic only-hover:hover:opacity-100"
+            <UiNavButton
               @click="add"
+              variant="primary"
+              size="small"
             >
               + Add another link
-            </button>
+            </UiNavButton>
           </div>
         </div>
       </div>

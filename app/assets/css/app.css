@@ -355,6 +355,7 @@
     --brief-nav-button: --spacing(11);
     --brief-nav-padding: --spacing(1.5);
     --brief-nav-height: calc(var(--brief-nav-button) + var(--brief-nav-padding) * 2);
+    --brief-error-gap: --spacing(3);
 
     @variant md {
       --brief-nav-padding: --spacing(2);

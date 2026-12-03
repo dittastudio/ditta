@@ -42,7 +42,7 @@ const layer =
 </script>
 
 <template>
-  <div class="flex flex-col gap-(--brief-error-gap) [--brief-error-gap:--spacing(1.5)]">
+  <div class="flex flex-col gap-(--brief-error-gap)">
     <div class="flex flex-col">
       <div :class="layer">
         <BriefTextInput
@@ -119,7 +119,7 @@ const layer =
     <Transition name="brief-reveal">
       <p
         v-if="hasSharingNudge && isPrivateByDefault(url)"
-        class="text-14 opacity-60 md:text-16"
+        class="text-14 opacity-60"
       >
         Check it’s shared so anyone with the link can view.
       </p>

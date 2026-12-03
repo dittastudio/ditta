@@ -77,7 +77,7 @@ function onFocusout() {
 
 <template>
   <div
-    class="flex flex-col gap-(--brief-error-gap) [--brief-error-gap:--spacing(3)]"
+    class="flex flex-col gap-(--brief-error-gap)"
     @focusout="onFocusout"
   >
     <BriefOptions

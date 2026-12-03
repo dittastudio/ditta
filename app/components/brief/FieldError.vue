@@ -13,7 +13,7 @@ const { errors = [] } = defineProps<Props>()
       class="-mt-(--brief-error-gap) grid"
     >
       <div class="min-h-0">
-        <p class="pt-(--brief-error-gap) text-16 text-coral">
+        <p class="pt-(--brief-error-gap) text-14 md:text-16 text-coral">
           {{ errors[0] }}
         </p>
       </div>
