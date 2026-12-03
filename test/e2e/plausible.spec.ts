@@ -20,7 +20,6 @@ test('the funnel reaches Plausible, with nothing from the answers', async ({ pag
 
   const confirmPage = await context.newPage()
   await open(confirmPage, (await confirmLink(request, client.email)).replace(/^https?:\/\/[^/]+/, HOST))
-  await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
   await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   await expect.poll(() => events.some((event) => event.n === 'Brief: Confirmed')).toBe(true)
@@ -35,6 +34,7 @@ test('the funnel reaches Plausible, with nothing from the answers', async ({ pag
   expect(funnel.filter((event) => event.n === 'Brief: Step').map((event) => event.p?.number)).toEqual(
     Array.from({ length: 12 }, (_, index) => String(index + 1)),
   )
+  expect(funnel.at(-1)?.p?.method).toBe('auto')
   expect(JSON.stringify(events)).not.toContain(client.email)
   expect(JSON.stringify(events)).not.toContain('Sam Taylor')
 })

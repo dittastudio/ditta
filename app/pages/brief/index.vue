@@ -61,7 +61,7 @@ onMounted(() => {
       <BriefShell
         :intro-heading="introHeading"
         :intro-copy="introCopy"
-        :preview="preview"
+        :is-preview="preview"
       />
       <template #fallback>
         <div class="min-h-svh bg-black" />

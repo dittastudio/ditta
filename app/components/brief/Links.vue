@@ -7,7 +7,7 @@ interface Props {
   placeholders?: readonly string[]
   notePlaceholder?: string
   // A reminder under links from hosts where files are private until shared
-  sharingNudge?: boolean
+  hasSharingNudge?: boolean
   focusOnMount?: boolean
   // How many rows can be added (see briefLinkLimits)
   max: number
@@ -17,7 +17,7 @@ const {
   rowErrors = [],
   placeholders = ['acme.com'],
   notePlaceholder = 'What do you like about it? (optional)',
-  sharingNudge = false,
+  hasSharingNudge = false,
   focusOnMount = false,
   max,
 } = defineProps<Props>()
@@ -99,9 +99,9 @@ function onPaste(index: number, event: ClipboardEvent) {
             :note-errors="rowErrors[index]?.note"
             :placeholders="placeholders"
             :note-placeholder="notePlaceholder"
-            :sharing-nudge="sharingNudge"
+            :has-sharing-nudge="hasSharingNudge"
             :focus-on-mount="(index === 0 && focusOnMount) || added"
-            :removable="rows.length > 1"
+            :is-removable="rows.length > 1"
             @update:url="update(index, { url: $event })"
             @update:note="update(index, { note: $event })"
             @paste="onPaste(index, $event)"
@@ -119,13 +119,13 @@ function onPaste(index: number, event: ClipboardEvent) {
       >
         <div class="min-h-0">
           <div class="pt-5">
-            <button
-              type="button"
-              class="text-subheading font-regular opacity-60 transition-opacity duration-hover ease-outCubic only-hover:hover:opacity-100"
+            <UiNavButton
               @click="add"
+              variant="primary"
+              size="small"
             >
               + Add another link
-            </button>
+            </UiNavButton>
           </div>
         </div>
       </div>

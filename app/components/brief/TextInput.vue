@@ -11,14 +11,14 @@ const fallbackName = useId()
 
 interface Props {
   focusOnMount?: boolean
-  small?: boolean
+  size?: 'small' | 'medium'
   // Examples shown in turn while the field is empty. The native placeholder should be the first, for screen readers.
   placeholders?: readonly string[]
   // Joined to a field below ('top') or above ('bottom'): square on the side where they meet (see LinkInput)
   join?: 'top' | 'bottom'
 }
 
-const { focusOnMount = false, small = false, placeholders = [], join } = defineProps<Props>()
+const { focusOnMount = false, size = 'medium', placeholders = [], join } = defineProps<Props>()
 const corners = computed(() => (join ? { top: 'rounded-t-10', bottom: 'rounded-b-10' }[join] : 'rounded-10'))
 const model = defineModel<string>({ default: '' })
 const emit = defineEmits<{ submit: [] }>()
@@ -95,8 +95,8 @@ watchEffect((onCleanup) => {
       :class="[
         corners,
         outline,
-        small ? 'py-3 text-16' : 'py-4 text-16 md:text-20',
-        rotates ? 'placeholder:text-transparent' : 'placeholder:text-white/40',
+        size === 'small' ? 'py-3 text-16' : 'py-4 text-16 md:text-20',
+        rotates ? 'placeholder:text-transparent' : 'placeholder:text-white/60',
         slots.end ? 'pr-14' : '',
       ]"
       @keydown.enter.exact="onEnter"
@@ -114,7 +114,7 @@ watchEffect((onCleanup) => {
       v-if="rotates && !model"
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 grid grid-cols-1 items-center border border-transparent px-5 text-white/40"
-      :class="[small ? 'text-16' : 'text-16 md:text-20', slots.end ? 'pr-14' : '']"
+      :class="[size === 'small' ? 'text-16' : 'text-16 md:text-20', slots.end ? 'pr-14' : '']"
     >
       <Transition
         name="brief-rise"

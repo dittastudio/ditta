@@ -5,10 +5,10 @@ import { select } from '@@/.web-kits/playful'
 
 // Named by the colour it's on, so a press is heard as the new colour
 interface Props {
-  labelled?: boolean
+  isLabelled?: boolean
 }
 
-const { labelled = false } = defineProps<Props>()
+const { isLabelled = false } = defineProps<Props>()
 
 const appStore = useAppStore()
 const soundSelect = defineSound(select)
@@ -34,8 +34,8 @@ function cycle() {
 
 <template>
   <UiNavButton
-    :square="!labelled"
-    :class="labelled && 'gap-2 bg-white/7.5'"
+    :is-square="!isLabelled"
+    :class="isLabelled && 'gap-2 bg-white/7.5'"
     :aria-label="`Colour: ${name}`"
     :data-tip="name"
     @click="cycle"
@@ -46,7 +46,7 @@ function cycle() {
       aria-hidden="true"
     />
     <BriefSettingLabel
-      v-if="labelled"
+      v-if="isLabelled"
       :text="name"
     />
   </UiNavButton>

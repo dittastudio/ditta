@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import type { Block } from '#storyblok-schema'
-import type { Themes } from '@/types/app'
 import IconLogo from '@/assets/icons/ditta.svg'
 import { defineSound } from '@web-kits/audio'
 import { expand, collapse, hover } from '@@/.web-kits/playful'
@@ -16,9 +15,7 @@ const dock = useTemplateRef('dock')
 
 const { data: weather } = useLazyFetch('/api/weather', { server: false })
 
-type DockThemes = Themes | 'navigationOpen'
-
-const dockBgClasses: Record<DockThemes, string> = {
+const dockBgClasses = withGrey({
   navigationOpen: 'bg-black outline outline-1 outline-ash',
   dark: 'bg-black/50 outline outline-1 outline-ash',
   ash: 'bg-black/50 outline outline-1 outline-ash',
@@ -32,10 +29,9 @@ const dockBgClasses: Record<DockThemes, string> = {
   accent: 'bg-accent/50 outline outline-1 outline-black/5',
   crema: 'bg-crema/50 outline outline-1 outline-black/5',
   forest: 'bg-forest/50 outline outline-1 outline-black/5',
-  grey: 'bg-grey/50 outline outline-1 outline-black/5',
-}
+})
 
-const dockTextClasses: Record<DockThemes, string> = {
+const dockTextClasses = withGrey({
   navigationOpen: 'text-grey',
   dark: 'text-grey',
   ash: 'text-grey',
@@ -49,8 +45,7 @@ const dockTextClasses: Record<DockThemes, string> = {
   accent: 'text-black',
   crema: 'text-black',
   forest: 'text-black',
-  grey: 'text-black',
-}
+})
 
 const soundExpand = defineSound(expand)
 const soundCollapse = defineSound(collapse)
@@ -202,7 +197,7 @@ defineExpose({
                 :style="{ '--nav-button-tint': isDark || navigation ? '15%' : '5%' }"
               >
                 <ActionAudioToggle
-                  size="compact"
+                  size="small"
                   variant="plain"
                 />
 
@@ -212,7 +207,7 @@ defineExpose({
 
             <UiExpandable
               :is-open="navigation"
-              :transition-classes="
+              :transition-class="
                 navigation
                   ? 'duration-450 ease-spring-1 motion-reduce:duration-0'
                   : 'duration-quick ease-outCubic motion-reduce:duration-0'

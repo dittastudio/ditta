@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import type { HTMLAttributes } from 'vue'
+
 interface Props {
   isOpen?: boolean
   isDisabled?: boolean
-  transitionClasses?: string
+  transitionClass?: HTMLAttributes['class']
 }
 
-const { isOpen = false, isDisabled = false, transitionClasses } = defineProps<Props>()
+const { isOpen = false, isDisabled = false, transitionClass } = defineProps<Props>()
 
 const inner = useTemplateRef('inner')
 const height = ref('0px')
@@ -53,7 +55,7 @@ onUnmounted(() => {
 
 const transitionStyle = computed(() => {
   if (isDisabled || !canTransition.value) return undefined
-  return `transition-[height] ${transitionClasses ?? 'duration-300 ease-in-out'}`
+  return ['transition-[height]', transitionClass ?? 'duration-300 ease-in-out']
 })
 
 const wrapperStyle = computed(() => {

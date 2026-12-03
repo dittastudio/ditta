@@ -77,7 +77,7 @@ function onFocusout() {
 
 <template>
   <div
-    class="flex flex-col gap-(--brief-error-gap) [--brief-error-gap:--spacing(3)]"
+    class="flex flex-col gap-(--brief-error-gap)"
     @focusout="onFocusout"
   >
     <BriefOptions
@@ -87,7 +87,7 @@ function onFocusout() {
       :options="question.options ?? []"
       :descriptions="question.descriptions"
       :icons="optionIcons[question.key]"
-      :multiple="question.multiple"
+      :is-multiple="question.multiple"
     />
 
     <BriefSlider
@@ -106,7 +106,7 @@ function onFocusout() {
       :row-errors="rowErrors"
       :placeholders="question.placeholders"
       :note-placeholder="question.notePlaceholder"
-      :sharing-nudge="question.sharingNudge"
+      :has-sharing-nudge="question.sharingNudge"
       :max="briefLinkLimits[question.key as keyof typeof briefLinkLimits]"
       :focus-on-mount="focusOnMount"
       @submit="emit('submit')"

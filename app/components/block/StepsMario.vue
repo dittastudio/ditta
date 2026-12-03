@@ -15,10 +15,10 @@ interface Props {
   ceiling: HTMLElement | null | undefined // its top edge is as high as he can go
   lockup: HTMLElement | null | undefined
   pipe: HTMLElement | null | undefined
-  isRaged: boolean // he comes out when this turns true, and it stays true until he's reported back as hidden
+  isRaging: boolean // he comes out when this turns true, and it stays true until he's reported back as hidden
 }
 
-const { section, stage, ceiling, lockup, pipe, isRaged } = defineProps<Props>()
+const { section, stage, ceiling, lockup, pipe, isRaging } = defineProps<Props>()
 
 const emit = defineEmits<{
   phase: [phase: MarioPhase]
@@ -60,7 +60,7 @@ watch(phase, (value) => emit('phase', value), { flush: 'sync' })
 
 // Immediate, as the first rage can land while this is still on its way
 watch(
-  () => isRaged,
+  () => isRaging,
   (raged) => raged && start(),
   { immediate: true },
 )
@@ -173,7 +173,7 @@ const onMarioClick = () => {
   >
     <UiGamepad
       ref="gamepad"
-      :visible="isPlayable"
+      :is-visible="isPlayable"
       @press="press"
       @release="release"
     />
