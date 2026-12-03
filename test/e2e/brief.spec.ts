@@ -5,7 +5,7 @@ import { RESEND_WAIT_MS } from './settings'
 // The brief builder from the first step to the brief reaching the team (docs/plans/brief-builder.md, Verification).
 // Real email delivery, the PDF and the real Turnstile are checked on the preview instead.
 
-test('a sent brief reaches the team once its link is confirmed, and the waiting tab says thanks', async ({
+test('a sent brief reaches the team once its link is opened in the sending browser, and the waiting tab says thanks', async ({
   page,
   context,
   request,
@@ -18,8 +18,6 @@ test('a sent brief reaches the team once its link is confirmed, and the waiting 
   const link = await confirmLink(request, client.email)
   const confirmPage = await context.newPage()
   await open(confirmPage, link)
-  await expect(confirmPage.getByRole('heading', { name: 'Send your brief?' })).toBeVisible()
-  await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
   await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   // The first tab, polling, flips to the thanks
@@ -36,12 +34,18 @@ test('a sent brief reaches the team once its link is confirmed, and the waiting 
     .toHaveLength(1)
 })
 
-test('opening the link changes nothing until its button is pressed', async ({ page, context, request }) => {
+test('opening the link elsewhere changes nothing until its button is pressed', async ({
+  page,
+  context,
+  browser,
+  request,
+}) => {
   const client = await visitor(context)
   await fillBrief(page, client)
   await sendBrief(page)
 
-  const confirmPage = await context.newPage()
+  // Another device, or an email scanner: none of the sending browser's saved brief
+  const confirmPage = await (await browser.newContext()).newPage()
   await open(confirmPage, await confirmLink(request, client.email))
   await expect(confirmPage.getByRole('heading', { name: 'Send your brief?' })).toBeVisible()
 
@@ -50,6 +54,10 @@ test('opening the link changes nothing until its button is pressed', async ({ pa
   await expect(page.getByRole('heading', { name: 'Check your inbox to finish' })).toBeVisible()
   const team = await outbox(request, 'team@e2e.test')
   expect(team.some((email) => email.subject.startsWith(`New brief: ${client.name}`))).toBe(false)
+
+  await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
+  await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible({ timeout: 15_000 })
 })
 
 test('a mistyped email is fixed from the inbox, and only the newest link works', async ({ page, context, request }) => {
@@ -72,7 +80,6 @@ test('a mistyped email is fixed from the inbox, and only the newest link works',
   await expect(confirmPage.getByRole('heading', { name: 'This link doesn’t work' })).toBeVisible()
 
   await open(confirmPage, newLink)
-  await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
   await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   // One brief: one email to the team, the copy to the right address only
@@ -104,7 +111,6 @@ test('a confirmed link says so when opened again', async ({ page, context, reque
 
   const confirmPage = await context.newPage()
   await open(confirmPage, await confirmLink(request, client.email))
-  await confirmPage.getByRole('button', { name: 'Confirm and send' }).click()
   await expect(confirmPage.getByRole('heading', { name: /We’ve got your brief/ })).toBeVisible()
 
   await confirmPage.reload()
