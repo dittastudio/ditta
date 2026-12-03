@@ -3,7 +3,8 @@ import type { BriefLinkState } from '#shared/schemas/brief'
 import IconReturn from '@/assets/icons/return.svg'
 
 // Where a brief's email link lands (M4 in docs/plans/brief-builder-milestones.md). Opening the link only looks it up:
-// email scanners open links before people do, so the brief is sent by the button, never by the visit.
+// email scanners open links before people do, so the brief is sent by the button, or straight away only in the
+// browser that sent it, which a scanner can't be.
 definePageMeta({ tagline: false })
 
 useSeoMeta({
@@ -49,13 +50,22 @@ const messageOf = (failure: unknown, fallback: string) =>
 onMounted(async () => {
   if (!token.value) return (page.value = { state: 'invalid' })
   try {
-    settle(await $fetch<BriefLinkState>('/api/brief/confirm', { query: { token: token.value } }))
+    const state = await $fetch<BriefLinkState>('/api/brief/confirm', { query: { token: token.value } })
+    // Still waiting on its inbox here, rather than back in the builder being edited, where sending would send the
+    // old answers and clear the new ones
+    if (state.state === 'pending' && state.id === brief.briefId && brief.status === 'sent') {
+      await confirm('auto')
+      // It failed, so the button, with the error
+      if (page.value.state === 'loading') page.value = state
+    } else {
+      settle(state)
+    }
   } catch {
     page.value = { state: 'invalid' }
   }
 })
 
-async function confirm() {
+async function confirm(method: 'auto' | 'button' = 'button') {
   if (busy.value) return
   busy.value = true
   error.value = null
@@ -66,7 +76,7 @@ async function confirm() {
     })
     justConfirmed.value = state.state === 'confirmed'
     // The funnel's last step (the rest is in useBriefTracking)
-    if (justConfirmed.value) useTrackEvent('Brief: Confirmed')
+    if (justConfirmed.value) useTrackEvent('Brief: Confirmed', { props: { method } })
     settle(state)
   } catch (failure) {
     error.value = messageOf(failure, 'That didn’t send. Try again.')
@@ -105,20 +115,27 @@ const buttonClass =
         class="mx-auto flex w-full max-w-174 flex-col items-center gap-8 text-center md:gap-10"
         aria-live="polite"
       >
+        <h1
+          v-if="page.state === 'loading' && busy"
+          class="text-title trim-both text-balance"
+        >
+          Sending your brief…
+        </h1>
+
         <BriefThanks
-          v-if="page.state === 'confirmed' && justConfirmed"
+          v-else-if="page.state === 'confirmed' && justConfirmed"
           :name="page.name"
         />
 
         <template v-else-if="page.state === 'confirmed'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Your brief has reached us</h1>
+          <h1 class="text-title trim-both text-balance">Your brief has reached us</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             It arrived on {{ receivedOn }}. We’ll reply within two working days of then.
           </p>
         </template>
 
         <template v-else-if="page.state === 'pending'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Send your brief?</h1>
+          <h1 class="text-title trim-both text-balance">Send your brief?</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             {{ page.name }}’s brief for {{ page.business }}. Once you confirm, it comes straight to us, and we’ll email
             you a copy.
@@ -127,7 +144,7 @@ const buttonClass =
             type="button"
             :class="buttonClass"
             :disabled="busy"
-            @click="confirm"
+            @click="confirm()"
           >
             {{ busy ? 'Sending…' : 'Confirm and send' }}
             <IconReturn
@@ -138,7 +155,7 @@ const buttonClass =
         </template>
 
         <template v-else-if="page.state === 'expired'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">This link has expired</h1>
+          <h1 class="text-title trim-both text-balance">This link has expired</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             Links work for 72 hours. Your brief is still here, so we can send you a new one.
           </p>
@@ -153,14 +170,14 @@ const buttonClass =
         </template>
 
         <template v-else-if="page.state === 'renewed'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">Check your inbox</h1>
+          <h1 class="text-title trim-both text-balance">Check your inbox</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             We’ve sent a new link to <strong class="font-medium text-white">{{ page.email }}</strong>.
           </p>
         </template>
 
         <template v-else-if="page.state === 'capped'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">We can’t send another link</h1>
+          <h1 class="text-title trim-both text-balance">We can’t send another link</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             We’ve sent this brief’s link as many times as we can. You can
             <NuxtLink
@@ -174,7 +191,7 @@ const buttonClass =
         </template>
 
         <template v-else-if="page.state === 'invalid'">
-          <h1 class="text-40 leading-tight text-balance trim-both md:text-64">This link doesn’t work</h1>
+          <h1 class="text-title trim-both text-balance">This link doesn’t work</h1>
           <p class="max-w-120 text-16 leading-snug text-pretty opacity-60 md:text-20">
             If we’ve emailed you more than once, use the link in the newest email. Otherwise you can
             <NuxtLink
