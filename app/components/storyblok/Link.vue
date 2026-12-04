@@ -38,6 +38,8 @@ const attributes = {
 
 const lenis = useLenis()
 
+// Bound with .capture: a plain @click falls through to RouterLink's <a> after its own navigate, which would already
+// have routed away (to /#contact from any other page) before preventDefault() could stop it
 const smoothScrollHash = (e: MouseEvent) => {
   const hashIndex = attributes.to.indexOf('#')
 
@@ -50,6 +52,8 @@ const smoothScrollHash = (e: MouseEvent) => {
   if (element) {
     e.preventDefault()
     lenis.value?.scrollTo(element, { offset: 1, duration: 1.5 })
+    // Keeps vue-router's state (and the brief's history depth) so Back and Forward still work
+    history.replaceState(history.state, '', attributes.to.slice(hashIndex))
   }
 }
 </script>
@@ -58,7 +62,7 @@ const smoothScrollHash = (e: MouseEvent) => {
   <NuxtLink
     v-bind="attributes"
     :class="{ 'router-link-active': isActiveLink }"
-    @click="smoothScrollHash"
+    @click.capture="smoothScrollHash"
   >
     <slot />
   </NuxtLink>

@@ -240,6 +240,7 @@ defineExpose({
                           prefetch-on="interaction"
                           class="block w-full transition-colors duration-hover ease-outCubic focus:outline-0"
                           @pointerenter="playHover($event, soundHover)"
+                          @click="close"
                         >
                           {{ item.text }}
                         </StoryblokLink>
